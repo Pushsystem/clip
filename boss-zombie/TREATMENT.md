@@ -1,0 +1,9 @@
+# บอสหมู vs ซอมบี้ — Treatment
+
+An original comic story for the user's boss-pig mascot (redrawn and rigged in code, bosspig.js from boss-pig-toon/), in the Mid-century Cartoon graphic style. Vertical 1080×1920, 24 fps, 38.8 s. Thai first-person voice-over as the boss pig (edge-tts th-TH-NiwatNeural, pitched slightly down), Thai captions. Zombies are comic (green-grey skin, ragged clothes, arms out, wobbly eyes): no blood, no gore, nobody gets hurt.
+
+## Structure: "the boss pig's survival rules"
+Hook: the pig strolls into a ruined city at dusk, zombies shuffling behind, thumbs-up: "บอสหมู vs ซอมบี้" · Rule 1 walk quietly: he tiptoes past a zombie, his gold chain goes "กริ๊ง!", the zombie whips round (!), the pig sweats and takes the chain off · Rule 2 stock up: the cart load grows into a tower of goods taller than the frame, "ตุนทั้งร้าน!" · Rule 3 shut the door: zombie hands poke through a gap, the pig shoves boxes against it, SLAM, ✓; the zombies knock in vain · Rule 4 run fast: the cart chase, "~17 กม./ชม." (a callback to the pig-facts film), zombies fall behind · near-silence · Twist: the zombies close in, sniffing, thinking of bacon (a callback to the bacon film); the pig gulps · Disguise: green face paint, arms out, he shuffles in line between two zombies, "กลมกลืน 100%" · End: still green, a cool thumbs-up among the horde: "บอสหมู รอดเสมอ!", iris-out.
+
+## Sound
+Synthesised score: a creeping pizzicato walk in D minor with a spooky vibes motif, a stop on the jingle, a shopping swing for rule 2, a proud chord on the slam, a bongo chase, a heartbeat bass under the twist, a silly zombie march for the disguise, the swagger groove to end. Foley: wind, footsteps, tiptoes, zombie groans, jingle, boxes, door slam, knocks, cart wheels, sniffs, gulp. Voice ~10 dB over music; −14 LUFS, true peak ≤ −1.9 dB.
