@@ -1,0 +1,87 @@
+[
+ {
+  "id": "v1",
+  "text": "บอสหมูผจญภัย ตอนสาม... บอสมาร์ท สาขาดวงจันทร์ เปิดแล้ว!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz",
+  "asr": "บอสมูพจนภัยตอน 3 บอสมาษาคาดุงจัง เปิดแล้ว"
+ },
+ {
+  "id": "v2",
+  "text": "แต่เปิดร้านบนดวงจันทร์ ไม่ง่ายเลย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v3",
+  "text": "กลางวันที่นี่ยาวราวสองสัปดาห์ ร้อนเกินร้อยองศา",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+8%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v4",
+  "text": "พอกลางคืน หนาวติดลบเกินร้อยองศา",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v5",
+  "text": "บอสก็สู้ เปิดแอร์ เปิดฮีตเตอร์ เต็มที่",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v6",
+  "text": "แล้วลูกค้าคนแรกก็มาถึง...",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v7",
+  "text": "มนุษย์ต่างดาว!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-5%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "v8",
+  "text": "เขาอยากได้ไม้ถูพื้น แต่ไม่มีเงินสักบาท",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v9",
+  "text": "เลยขอจ่ายเป็นหินดวงจันทร์ก้อนหนึ่ง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v10",
+  "text": "บอสรับทันที เพราะอุกกาบาตดวงจันทร์บางก้อน แพงกว่าทองหลายเท่า",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+8%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v11",
+  "text": "ลูกค้าได้ของ บอสได้กำไร วินวินทั้งคู่",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+5%",
+  "pitch": "-4Hz"
+ },
+ {
+  "id": "v12",
+  "text": "ตอนหน้า บอสจะไปขายของถึงดาวไหน?",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "pitch": "-4Hz"
+ }
+]
