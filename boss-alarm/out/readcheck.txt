@@ -1,0 +1,8 @@
+OK  head:7:00          at 0.68s    4 chars  need 1.77s  got 3.92s  "7:00"
+OK  snooze1            at 5.56s   15 chars  need 2.50s  got 3.08s  "บอสกดเลื่อนปลุก"
+OK  snooze             at 9.04s   18 chars  need 2.70s  got 6.40s  "เลื่อนปลุกครั้งที่"
+OK  head:8:30          at 16.24s    4 chars  need 1.77s  got 4.20s  "8:30"
+OK  late               at 18.16s   10 chars  need 2.17s  got 2.28s  "สาย 90 นาที!"
+OK  head:สาย!          at 20.80s    4 chars  need 1.77s  got 4.04s  "สาย!"
+OK  buy                at 21.76s   18 chars  need 2.70s  got 3.08s  "ซื้อนาฬิกาปลุก +100"
+OK  end                at 27.12s   19 chars  need 2.77s  got 2.88s  "บอสหมู 1 : 0 นาฬิกาปลุก"
