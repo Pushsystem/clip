@@ -1,0 +1,10 @@
+บอสหมู vs นาฬิกาปลุก — credits and licences
+
+Story and script: original comedy, written for this film (fiction).
+Character: the boss pig, redrawn in code as a Pop Art portrait print (main.js, boss()) after the mascot design supplied by the user (the user is responsible for the rights to that design). The alarm clock is our own drawing in code.
+Everything in the picture is drawn in code (HTML Canvas 2D, printed through a WebGL2 Ben-Day dot shader) with the Pop Art style engine (engine/pop.js) from the Lemo-Opuscar library (see its LICENSE). No generated images, no stock footage.
+Voice: Microsoft Edge neural text-to-speech, voice th-TH-NiwatNeural, through edge-tts (online service). Check Microsoft's terms before commercial use.
+Speech check: faster-whisper (MIT), Whisper "small" model (MIT).
+Music: original sixties-lounge score, synthesised in mix.py (no samples). Sound effects (stamps, paper, alarm bell, snore): synthesised (mix.py, core/audio/sfx.py from the library).
+Fonts (SIL Open Font License 1.1, from the @fontsource npm packages; licence texts in fonts/): Anton (Vernon Adams), Noto Sans Thai Black (Google / Noto project).
+Facts: FACTS.md (none: this film is fiction).
