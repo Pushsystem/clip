@@ -1,0 +1,11 @@
+บอสหมู vs นาฬิกาปลุก (ฉบับหนังสือป๊อปอัพ) — credits and licences
+
+Story and script: original comedy, written for this film (fiction); the same script as ../boss-alarm (Pop Art cut).
+Character: the boss pig, redrawn in code as a cut-paper card (art.js, drawBoss) after the mascot design supplied by the user (the user is responsible for the rights to that design). Bed, clocks, wall, sun, signs and the book cover: drawn in code.
+Picture: three.js r170 (MIT) + Canvas2D, with the Paper Pop-up Book engine files (engine/: book.js, paper.js, cutmesh.js, post.js, lib.js) from the Lemo-Opuscar library (see its LICENSE). The real-room alarm clock is modelled in code; the room light is three.js RoomEnvironment. No generated images, no stock footage.
+3D assets from the library (Poly Haven, CC0): texture "American Walnut Veneer", models "Desk Lamp Arm 01" and "Tea Set 01" (https://polyhaven.com).
+Voice: Microsoft Edge neural text-to-speech, voice th-TH-NiwatNeural, through edge-tts (online service). Check Microsoft's terms before commercial use.
+Speech check: faster-whisper (MIT), Whisper "small" model (MIT).
+Music: original toy score, synthesised in mix.py (no samples). Sound effects: synthesised (mix.py, core/audio/sfx.py from the library).
+Font (SIL Open Font License 1.1, from the @fontsource npm package; licence text in fonts/): Mitr (Cadson Demak).
+Facts: FACTS.md (none: this film is fiction).
