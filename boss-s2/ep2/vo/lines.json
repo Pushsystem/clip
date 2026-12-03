@@ -1,0 +1,54 @@
+[
+ {
+  "id": "v1",
+  "text": "ตอนที่สอง บอสหมูตั้งใจลดน้ำหนัก",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "ตอนที่ 2 บอส มูตั้งใจรถตำนัก"
+ },
+ {
+  "id": "v2",
+  "text": "ขึ้นตาชั่ง... เก้าสิบเก้ากิโล",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "ขึ้นตาชั้นกะ19กิโล"
+ },
+ {
+  "id": "v3",
+  "text": "วิ่งบนลู่วิ่ง เต็ม ๆ หนึ่งนาที",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "WING BOLUWING เต็มเต็ม 1 นาที"
+ },
+ {
+  "id": "v4",
+  "text": "เหนื่อยมาก ขอให้รางวัลตัวเองหน่อย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v5",
+  "text": "ชั่งอีกที...",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v6",
+  "text": "หนึ่งร้อยเอ็ดกิโล!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "101กิโล"
+ },
+ {
+  "id": "v7",
+  "text": "บอสเลยแก้ปัญหาแบบบอส",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v8",
+  "text": "ซื้อตาชั่งใหม่ ที่ตั้งตัวเลขเองได้",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ }
+]

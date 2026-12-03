@@ -1,0 +1,50 @@
+[
+ {
+  "id": "v1",
+  "text": "ตอนที่สาม บอสหมูอยากปลูกผักกินเอง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v2",
+  "text": "หยอดเมล็ด รดน้ำ แล้วก็รอ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v3",
+  "text": "หนึ่งวัน... ยังไม่ขึ้น",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v4",
+  "text": "สองวัน... ก็ยังไม่ขึ้น",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v5",
+  "text": "บอสเลยใส่ปุ๋ยแบบบอส ทั้งกระสอบ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v6",
+  "text": "เช้าวันต่อมา...",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v7",
+  "text": "ผักขึ้นจริง สูงทะลุเมฆ!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v8",
+  "text": "แต่บอสเก็บไม่ได้ เพราะกลัวความสูง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ }
+]
