@@ -1,6 +1,6 @@
 บอสหมู ซีซั่น 2 (ฉบับหนังสือป๊อปอัพ) ตอนที่ 1–4 — credits and licences
 
-Stories and scripts: original comedy written for this season (fiction): 1 บอสเข้าครัว, 2 ลดน้ำหนัก, 3 ปลูกผัก, 4 วันเกิดบอสหมู.
+Stories and scripts: original comedy written for this season (fiction): 1 บอสเข้าครัว, 2 ไปทำงาน, 3 ประชุมเช้า, 4 พักเที่ยง.
 Character: the boss pig, redrawn in code as a cut-paper card (common/art.js, drawBoss) after the mascot design supplied by the user (the user is responsible for the rights to that design). Every prop, page, sign and book cover is drawn in code (ep*/ep.js, common/art.js). The delivery rider in EP1 is a generic design made for this film, not any real company's brand.
 Picture: three.js r170 (MIT) + Canvas2D, with the Paper Pop-up Book engine files (common/engine/: book.js, paper.js, cutmesh.js, post.js, lib.js) from the Lemo-Opuscar library (see its LICENSE). The room light is three.js RoomEnvironment. No generated images, no stock footage.
 3D assets from the library (Poly Haven, CC0): texture "American Walnut Veneer", models "Desk Lamp Arm 01" and "Tea Set 01" (https://polyhaven.com).
@@ -8,4 +8,4 @@ Voice: Microsoft Edge neural text-to-speech, voice th-TH-NiwatNeural, through ed
 Speech check: faster-whisper (MIT), Whisper "small" model (MIT).
 Music: original toy score, synthesised in common/mix.py (no samples). Sound effects: synthesised (common/mix.py, core/audio/sfx.py from the library).
 Font (SIL Open Font License 1.1, from the @fontsource npm package; licence text in common/fonts/): Mitr (Cadson Demak).
-Facts: none — every episode is fiction. On-screen numbers agree with the narration (EP2: 99 → 101 kg, the set-yourself scale rolls to 59; EP4: one tier ordered, ten delivered).
+Facts: none — every episode is fiction. Shops, cars and the office are invented; no real brands.

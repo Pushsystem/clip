@@ -147,3 +147,52 @@ export function coverCanvases(ep, title, cloth = '#8c2a32', pose = { pose: 'chee
   return { c, m };
 }
 export { txt, rr, sh, blob, crescent, smoothOpen, smoothClosed, mulberry, TAU, cv };
+
+// ================================================================ the supporting cast: paper animals (cat, dog, bear, rabbit) in work clothes
+const KIND = { cat: '#f2b36a', dog: '#d9b48f', bear: '#a9784f', rabbit: '#f4f0ea', duck: '#ffd94a' };
+export function drawCritter(x, W, H, o = {}) {
+  const kind = o.kind || 'cat', fur = o.fur || KIND[kind], body = o.body || '#5f8fd0', mood = o.mood || 'ok', pose = o.pose || 'stand', ph = o.ph ?? 0;
+  const cx = W / 2, hr = W * .27, hy = H * .27, by0 = H * .45, by1 = H * .82;
+  // legs
+  for (const s of [-1, 1]) { const sw = pose === 'walk' ? Math.sin(ph + (s > 0 ? Math.PI : 0)) * .35 : 0; x.save(); x.translate(cx + s * W * .1, by1 - H * .04); x.rotate(sw); rr(x, -W * .055, 0, W * .11, H * .17, 8); sh(x, o.pants || '#3a3f4a', LW2); rr(x, -W * .07, H * .14, W * .15, H * .05, 8); sh(x, INK, 3); x.restore(); }
+  // body
+  const bp = () => rr(x, cx - W * .22, by0, W * .44, by1 - by0, 26);
+  crescent(x, bp, shade(body), 14, 0, body); bp(); sh(x, null, LW);
+  if (o.apron) { rr(x, cx - W * .15, by0 + H * .06, W * .3, (by1 - by0) * .8, 10); sh(x, o.apron, LW2); }
+  if (o.tie) { x.beginPath(); x.moveTo(cx - 10, by0 + 4); x.lineTo(cx + 10, by0 + 4); x.lineTo(cx + 6, by0 + H * .14); x.lineTo(cx, by0 + H * .17); x.lineTo(cx - 6, by0 + H * .14); x.closePath(); sh(x, o.tie, 4); }
+  // arms
+  for (const s of [-1, 1]) {
+    let a = s * .18; if (pose === 'walk') a = Math.sin(ph + (s > 0 ? 0 : Math.PI)) * .4; if (pose === 'point' && s > 0) a = -1.45; if (pose === 'hold') a = -s * .9; if (pose === 'cheer') a = s * 2.6;
+    x.save(); x.translate(cx + s * W * .2, by0 + H * .05); x.rotate(a); rr(x, -W * .05, 0, W * .1, H * .22, 14); sh(x, body, LW2); x.beginPath(); x.arc(0, H * .23, W * .06, 0, TAU); sh(x, fur, 4); x.restore();
+  }
+  // ears
+  for (const s of [-1, 1]) {
+    x.beginPath();
+    if (kind === 'cat') { x.moveTo(cx + s * hr * .25, hy - hr * .8); x.lineTo(cx + s * hr * .85, hy - hr * 1.3); x.lineTo(cx + s * hr * .9, hy - hr * .45); }
+    else if (kind === 'rabbit') { x.ellipse(cx + s * hr * .38, hy - hr * 1.25, hr * .2, hr * .62, s * .15, 0, TAU); }
+    else if (kind === 'dog') { x.ellipse(cx + s * hr * .95, hy - hr * .1, hr * .25, hr * .5, s * -.4, 0, TAU); }
+    else if (kind === 'bear') { x.arc(cx + s * hr * .7, hy - hr * .75, hr * .3, 0, TAU); }
+    else { x.ellipse(cx, hy - hr, hr * .1, hr * .18, s * .5, 0, TAU); }
+    x.closePath(); sh(x, kind === 'dog' ? shade(fur, .7) : fur, LW2);
+  }
+  const hp = () => blob(x, cx, hy, hr, hr * .92, .03, 3);
+  crescent(x, hp, shade(fur, .85), -20, -14, fur); hp(); sh(x, null, LW);
+  if (o.hat) { rr(x, cx - hr * .7, hy - hr * 1.25, hr * 1.4, hr * .5, 14); sh(x, o.hat, LW2); }
+  // face
+  const ey = hy - hr * .05;
+  for (const s of [-1, 1]) {
+    const ex = cx + s * hr * .38;
+    if (mood === 'sleepy' || mood === 'happy') { x.beginPath(); if (mood === 'sleepy') { x.moveTo(ex - hr * .16, ey); x.lineTo(ex + hr * .16, ey); } else x.arc(ex, ey + hr * .05, hr * .13, Math.PI * 1.1, Math.PI * 1.9); x.lineWidth = 6; x.strokeStyle = INK; x.stroke(); }
+    else { x.beginPath(); x.arc(ex, ey, hr * (mood === 'shock' ? .15 : .1), 0, TAU); x.fillStyle = '#fffaf0'; x.fill(); x.lineWidth = 4; x.strokeStyle = INK; x.stroke(); x.beginPath(); x.arc(ex, ey, hr * .06, 0, TAU); x.fillStyle = INK; x.fill(); }
+  }
+  if (kind === 'duck') { x.beginPath(); x.ellipse(cx, hy + hr * .3, hr * .3, hr * .14, 0, 0, TAU); sh(x, '#ff9a2a', 4); }
+  else { x.beginPath(); x.ellipse(cx, hy + hr * .22, hr * .1, hr * .07, 0, 0, TAU); x.fillStyle = INK; x.fill(); }
+  x.beginPath();
+  if (mood === 'shock') { x.ellipse(cx, hy + hr * .5, hr * .1, hr * .14, 0, 0, TAU); x.fillStyle = '#7a2430'; x.fill(); }
+  else if (mood === 'sad') { x.arc(cx, hy + hr * .6, hr * .15, Math.PI * 1.15, Math.PI * 1.85); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); }
+  else if (mood === 'sleepy') { x.ellipse(cx, hy + hr * .48, hr * .06, hr * .05, 0, 0, TAU); x.fillStyle = INK; x.fill(); }
+  else { x.arc(cx, hy + hr * .35, hr * .16, Math.PI * .15, Math.PI * .85); x.lineWidth = 5; x.strokeStyle = INK; x.stroke(); }
+  if (kind !== 'duck' && kind !== 'rabbit') for (const s of [-1, 1]) { x.beginPath(); x.ellipse(cx + s * hr * .62, hy + hr * .28, hr * .13, hr * .08, 0, 0, TAU); x.fillStyle = 'rgba(230,80,110,.3)'; x.fill(); }
+}
+export const CRIT = { wm: .045, hm: .075, ppm: 8800 };
+export function critter(o = {}) { return cut(CRIT.wm * 1.4, CRIT.hm * 1.25, (x, W, H) => { x.translate(W * (1 - 1 / 1.4) / 2, H * (1 - 1 / 1.25)); drawCritter(x, W / 1.4, H / 1.25, o); }, { ppm: CRIT.ppm, border: 12 }); }
