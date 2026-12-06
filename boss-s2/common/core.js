@@ -79,7 +79,7 @@ export async function film(EP) {
   };
   // the boss card: textures cached per pose key
   const bossCache = new Map();
-  const bossTex = o => { const k = `${o.pose}|${o.mood}|${o.ph ?? 0}`; if (!bossCache.has(k)) { const it = A.bossItem(o); const m = cutMesh(it); bossCache.set(k, { it, f: m.userData.front.material, b: m.userData.back.material, d: m.userData.front.customDepthMaterial }); } return bossCache.get(k); };
+  const bossTex = o => { const k = `${o.pose}|${o.mood}|${o.ph ?? 0}|${o.outfit || ''}`; if (!bossCache.has(k)) { const it = A.bossItem(o); const m = cutMesh(it); bossCache.set(k, { it, f: m.userData.front.material, b: m.userData.back.material, d: m.userData.front.customDepthMaterial }); } return bossCache.get(k); };
   function makeBoss(parent = S) {
     const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner); parent.add(g);
     const first = bossTex({ pose: 'stand', mood: 'cool' }), mesh = cutMesh(first.it); inner.add(mesh);
@@ -89,7 +89,7 @@ export async function film(EP) {
       set(o) {
         const vis = o.vis ?? true; g.visible = vis; shadow.visible = vis && (o.shadow ?? true); if (!vis) return;
         const ph = o.walk != null ? Math.round(((o.walk % TAU) + TAU) % TAU / TAU * 8) % 8 * TAU / 8 : 0;
-        const k = `${o.pose || 'stand'}|${o.mood || 'cool'}|${ph}`; if (k !== cur) { cur = k; const M = bossTex({ pose: o.pose || 'stand', mood: o.mood || 'cool', ph }); mesh.userData.front.material = M.f; mesh.userData.back.material = M.b; mesh.userData.front.customDepthMaterial = M.d; }
+        const k = `${o.pose || 'stand'}|${o.mood || 'cool'}|${ph}|${o.outfit || ''}`; if (k !== cur) { cur = k; const M = bossTex({ pose: o.pose || 'stand', mood: o.mood || 'cool', ph, outfit: o.outfit }); mesh.userData.front.material = M.f; mesh.userData.back.material = M.b; mesh.userData.front.customDepthMaterial = M.d; }
         const bob = o.walk != null && (o.pose === 'walk' || o.pose === 'run') ? Math.abs(Math.sin(o.walk)) * .0016 : 0;
         g.position.set(o.x ?? 0, (o.y ?? 0) + bob, o.z ?? .15); g.rotation.set(o.rx ?? 0, 0, o.rz ?? 0);
         const s = o.s ?? 1; inner.scale.set(s * (o.sx ?? 1) * (o.face ?? 1), s * (o.sy ?? 1), s);

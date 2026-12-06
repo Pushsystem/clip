@@ -52,7 +52,8 @@ export function drawHead(x, cx, hy, hr, mood = 'cool') {
 // full body, front view. pose: stand | walk | run | hold | cheer | point | eat | cling | blow ; ph = walk/run phase (radians)
 export const BOSS = { wm: .062, hm: .1, ppm: 8800 };
 export function drawBoss(x, W, H, o = {}) {
-  const { pose = 'stand', mood = 'cool', ph = 0 } = o;
+  const { pose = 'stand', mood = 'cool', ph = 0, outfit = '' } = o;
+  const pj = outfit === 'pj', SU = outfit === 'pink' ? '#f08cb0' : SUIT, SUS = outfit === 'pink' ? '#d86b94' : SUIT_S;
   const cx = W / 2, hr = W * .31, hy = H * .27;
   const sy = H * .5, hipY = H * .8, footY = H * .985;
   // legs
@@ -61,14 +62,15 @@ export function drawBoss(x, W, H, o = {}) {
     const a = Math.sin(ph + (s > 0 ? Math.PI : 0)) * legSw, up = Math.max(0, Math.sin(ph + (s > 0 ? Math.PI : 0))) * H * .05 * lift * (legSw ? 1 : 0);
     x.save(); x.translate(cx + s * W * .12, hipY - H * .02); x.rotate(a * .6 * (pose === 'cling' ? s : 1));
     const L = footY - hipY - up;
-    rr(x, -W * .085, 0, W * .17, L, 18); sh(x, SUIT_S, LW);
-    x.beginPath(); x.ellipse(s * W * .03, L, W * .12, H * .03, 0, 0, TAU); sh(x, '#1b1716', LW2);
+    rr(x, -W * .085, 0, W * .17, L, 18); sh(x, pj ? '#9fd0f0' : SUS, LW);
+    if (pj) { x.fillStyle = '#fffaf0'; for (let k = 0; k < 4; k++) { x.beginPath(); x.arc((k % 2 ? 1 : -1) * W * .035, L * (.18 + k * .2), W * .022, 0, TAU); x.fill(); } }
+    x.beginPath(); x.ellipse(s * W * .03, L, W * .12, H * .03, 0, 0, TAU); sh(x, pj ? '#ff9ab8' : '#1b1716', LW2);
     x.restore();
   }
   // arms (behind/in front of torso by pose)
   const arm = (s, ang, len = H * .26, front = true, hand = true) => {
     x.save(); x.translate(cx + s * W * .29, sy + H * .03); x.rotate(ang);
-    rr(x, -W * .07, -W * .05, W * .14, len, 22); sh(x, SUIT, LW);
+    rr(x, -W * .07, -W * .05, W * .14, len, 22); sh(x, SU, LW);
     rr(x, -W * .075, len - W * .09, W * .15, W * .06, 8); sh(x, '#fffaf0', LW2);
     if (hand) { const tr = () => blob(x, 0, len + W * .02, W * .085, W * .085, .03, 4 + s); crescent(x, tr, PINK_S, -5, -6, PINK); tr(); sh(x, null, LW2 + 2); }
     x.restore();
@@ -79,7 +81,7 @@ export function drawBoss(x, W, H, o = {}) {
   // torso: suit jacket, shirt, tie, gold chain
   const torso = () => { x.beginPath(); x.moveTo(cx - W * .3, sy); x.quadraticCurveTo(cx - W * .4, hipY * .9, cx - W * .3, hipY + H * .01); x.lineTo(cx + W * .3, hipY + H * .01); x.quadraticCurveTo(cx + W * .4, hipY * .9, cx + W * .3, sy); x.quadraticCurveTo(cx, sy - H * .04, cx - W * .3, sy); x.closePath(); };
   if (pose === 'cheer' || pose === 'cling') { arm(-1, A[0]); arm(1, A[1]); }
-  crescent(x, torso, SUIT_S, -22, 0, SUIT); torso(); sh(x, null, LW + 1);
+  crescent(x, torso, SUS, -22, 0, SU); torso(); sh(x, null, LW + 1);
   x.beginPath(); x.moveTo(cx - W * .13, sy - H * .01); x.lineTo(cx, sy + H * .16); x.lineTo(cx + W * .13, sy - H * .01); x.closePath(); sh(x, '#fffaf0', LW2);
   x.beginPath(); x.moveTo(cx - W * .025, sy + H * .03); x.lineTo(cx + W * .025, sy + H * .03); x.lineTo(cx + W * .04, sy + H * .15); x.lineTo(cx, sy + H * .18); x.lineTo(cx - W * .04, sy + H * .15); x.closePath(); sh(x, '#d8423a', LW2);
   x.beginPath(); x.moveTo(cx - W * .2, sy); x.quadraticCurveTo(cx, sy + H * .14, cx + W * .2, sy); x.lineWidth = 16; x.strokeStyle = GOLD_S; x.stroke(); x.lineWidth = 9; x.strokeStyle = GOLD; x.stroke();
