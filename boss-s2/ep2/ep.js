@@ -3,7 +3,7 @@ import { film, seg, ss, eio, eo, ei, back, lerp, clamp, TAU, A } from './common/
 import { makeCrit, WALK, walkKey } from './common/cast.js';
 const { cut, box, sign, cloud, bangCard, star, drop, page, wallpaper, tiles, wood, rug, sky, PW, PH, txt, rr, sh, blob, crescent, shade, LW, LW2, INK } = A;
 
-const VO = { v1: 1.0, v2: 3.6, v3: 6.4, v4: 8.6, v5: 11.6, v6: 16.6, v7: 19.3, v8: 21.4 };
+const VO = { v1: 0.6, v2: 2.51, v3: 4.81, v4: 6.32, v5: 8.39, v6: 12.82, v7: 15.23, v8: 17.84, v9: 22.16, v10: 23.92, v11: 25.04, v12: 26.28 };
 const DUR = 30, OPEN = [.4, 2.0], TURN = [14.2, 16.4];
 const DRIVE = [3.4, 5.4], JAM = 6.2, EXIT = [8.9, 9.4], RUN = [9.6, 13.9];
 const ARRIVE = [15.9, 17.2], PUSH = [19.3, 20.8], CAL = 21.4;
@@ -29,6 +29,8 @@ const calendar = () => cut(.07, .07, (x, W, H) => { rr(x, 0, 0, W, H, 14); sh(x,
 let R = {};
 await film({
   ep: 2, title: 'ไปทำงาน', cloth: '#2c6e8f', coverPose: { pose: 'run', mood: 'tired' },
+  WARP: [[0, 0], [2, 2], [3.4, 2.5], [6.2, 4.8], [8.9, 6.5], [13.9, 17.4], [14.2, 17.7], [16.4, 19.9], [17.2, 22.0], [19.3, 23.9], [21.4, 25.0], [23.4, 26.3], [30, 30]],
+  FACTS: [[8.39, 12.88, "เดินหรือปั่นจักรยานไปทำงาน ได้ออกกำลัง + ลดมลพิษ"], [12.82, 17.91, "เหงื่อที่ระเหย ช่วยพาความร้อนออกจากร่างกาย"], [17.84, 22.23, "WHO แนะนำ: ขยับร่างกายอย่างน้อย 150 นาที/สัปดาห์"]],
   VO, DUR, OPEN, TURN, RISE: { 1: 1.6, 2: TURN[1] - .5 }, FOLD: { 1: TURN[0] - .1, 2: 1e9 },
   pages: () => ({
     sky1: page(x => { sky(x, '#9fd8f2', '#e6f4f8'); }),
@@ -58,15 +60,16 @@ await film({
     R.guard.g.position.set(.14, 0, .09);
   },
   update(t, c) {
+    const rt = c.rt;
     if (t > TURN[0] + .3 && t < TURN[1] - .5) R.boss.set({ vis: false });
     const B = R.boss, in1 = t < TURN[0] + .3, in2 = t > TURN[1] - .5, kc = R.back[0].k ?? 0;
     const fold1 = ss(seg(t, TURN[0] - .1, TURN[0] + .3));
     // boss car pops up and rolls into the queue; front cars pop ahead of it (the jam)
-    const kb = back(seg(t, DRIVE[0], DRIVE[0] + .45), 1.8) * (1 - fold1), cx = lerp(-.17, -.11, eio(seg(t, DRIVE[0], DRIVE[1]))) + (t > DRIVE[0] && t < DRIVE[1] ? Math.sin(t * 30) * .0006 : 0);
+    const kb = back(seg(t, DRIVE[0], DRIVE[0] + .45), 1.8) * (1 - fold1), cx = lerp(-.17, -.11, eio(seg(t, DRIVE[0], DRIVE[1]))) + (t > DRIVE[0] && t < DRIVE[1] ? Math.sin(rt * 30) * .0006 : 0);
     const out = t > EXIT[0];
     R.boss_car.g.visible = in1 && kb > .01 && !out; R.boss_car.g.rotation.x = -(Math.PI / 2) * (1 - kb); R.boss_car.g.position.x = cx;
     R.boss_car_empty.visible = in1 && kb > .01 && out; R.boss_car_empty.rotation.x = R.boss_car.g.rotation.x; R.boss_car_empty.position.x = cx;
-    R.front.forEach((r, i) => { const t0 = JAM + i * .25, k = back(seg(t, t0, t0 + .4), 2) * (1 - fold1); r.g.visible = in1 && k > .01; r.g.rotation.x = -(Math.PI / 2) * (1 - k); r.g.position.y = Math.abs(Math.sin(t * 9 + i)) * .0012 * (t > JAM + 1 ? 1 : 0); });
+    R.front.forEach((r, i) => { const t0 = JAM + i * .25, k = back(seg(t, t0, t0 + .4), 2) * (1 - fold1); r.g.visible = in1 && k > .01; r.g.rotation.x = -(Math.PI / 2) * (1 - k); r.g.position.y = Math.abs(Math.sin(rt * 9 + i)) * .0012 * (t > JAM + 1 ? 1 : 0); });
     // honks: little "!" cards over the cars
     R.honk.forEach((g, i) => { const t0 = 6.9 + i * .45, k = back(seg(t, t0, t0 + .2), 2.4) * (1 - seg(t, t0 + .5, t0 + .65)); g.visible = in1 && k > .01; g.position.set([.03, .15, -.03][i], .06, .17); g.scale.setScalar(Math.max(k, .001) * .8); });
     // the boss: in the car, then out and running past the jam
@@ -75,24 +78,24 @@ await film({
       else {
         const ru = seg(t, RUN[0], RUN[1]), bx = t < RUN[0] ? lerp(-.12, -.1, seg(t, EXIT[0], EXIT[1])) : lerp(-.1, .15, ru);
         const kB = back(seg(t, EXIT[0], EXIT[1]), 2);
-        B.set({ vis: true, x: bx, y: t > RUN[0] ? Math.abs(Math.sin(t * 13)) * .006 : 0, z: .19, pose: t < RUN[0] ? 'point' : 'run', walk: t > RUN[0] ? t * 24 : null, mood: t > 11.6 ? 'tired' : 'cool', s: Math.max(kB, .001), rx: -(Math.PI / 2) * fold1 });
+        B.set({ vis: true, x: bx, y: t > RUN[0] ? Math.abs(Math.sin(rt * 13)) * .006 : 0, z: .19, pose: t < RUN[0] ? 'point' : 'run', walk: t > RUN[0] ? rt * 24 : null, mood: t > 11.6 ? 'tired' : 'cool', s: Math.max(kB, .001), rx: -(Math.PI / 2) * fold1 });
       }
     }
-    R.sweat.forEach((g, i) => { const u = ((t * 1.8 + i / 3) % 1), bx = lerp(-.1, .15, seg(t, RUN[0], RUN[1])); g.visible = in1 && t > 11.4 && t < RUN[1]; g.position.set(bx - .02 - u * .03, .1 + (i - 1) * .012 - u * .01, .19); });
+    R.sweat.forEach((g, i) => { const u = ((rt * 1.8 + i / 3) % 1), bx = lerp(-.1, .15, seg(t, RUN[0], RUN[1])); g.visible = in1 && t > 11.4 && t < RUN[1]; g.position.set(bx - .02 - u * .03, .1 + (i - 1) * .012 - u * .01, .19); });
     // --- spread 2
     const kd = R.door.k ?? 0;
-    const rattle = t > PUSH[0] && t < PUSH[1] ? Math.sin(t * 40) * .004 : 0;
+    const rattle = t > PUSH[0] && t < PUSH[1] ? Math.sin(rt * 40) * .004 : 0;
     R.door.g.position.x = .02 + rattle;
-    R.closed.visible = in2 && kd > .95; R.closed.position.x = .02 + rattle; R.closed.rotation.z = Math.sin(t * 3) * .08 + (rattle ? Math.sin(t * 30) * .2 : 0);
-    const kcal = back(seg(t, CAL, CAL + .4), 2.2); R.cal.visible = in2 && kcal > .01; R.cal.scale.setScalar(Math.max(kcal, .001)); R.cal.rotation.z = Math.sin(t * 2) * .03;
+    R.closed.visible = in2 && kd > .95; R.closed.position.x = .02 + rattle; R.closed.rotation.z = Math.sin(rt * 3) * .08 + (rattle ? Math.sin(rt * 30) * .2 : 0);
+    const kcal = back(seg(t, CAL, CAL + .4), 2.2); R.cal.visible = in2 && kcal > .01; R.cal.scale.setScalar(Math.max(kcal, .001)); R.cal.rotation.z = Math.sin(rt * 2) * .03;
     R.guard.g.visible = false;
     if (in2) {
       const kB = back(seg(t, TURN[1] - .2, TURN[1] + .3), 1.7);
       const au = seg(t, ARRIVE[0], ARRIVE[1]), bx = t < PUSH[0] - .4 ? lerp(-.22, -.05, eio(au)) : lerp(-.05, -.025, eio(seg(t, PUSH[0] - .4, PUSH[0])));
       const run = t < ARRIVE[1], cheer = t > ARRIVE[1] && t < PUSH[0] - .4;
-      const pose = run ? 'run' : cheer ? (Math.sin(t * 7) > 0 ? 'cheer' : 'stand') : t < PUSH[1] ? 'point' : t < CAL + .2 ? 'stand' : t > 23.2 ? 'stand' : 'cheer';
+      const pose = run ? 'run' : cheer ? (Math.sin(rt * 7) > 0 ? 'cheer' : 'stand') : t < PUSH[1] ? 'point' : t < CAL + .2 ? 'stand' : t > 23.2 ? 'stand' : 'cheer';
       const mood = t < PUSH[0] ? 'happy' : t < CAL ? 'cool' : t < 23.2 ? 'shock' : 'tired';
-      B.set({ vis: true, x: bx, y: run ? Math.abs(Math.sin(t * 13)) * .006 : cheer ? Math.abs(Math.sin(t * 7)) * .006 : 0, z: .15, pose, walk: run ? t * 24 : null, mood, rx: -(Math.PI / 2) * (1 - kB) });
+      B.set({ vis: true, x: bx, y: run ? Math.abs(Math.sin(rt * 13)) * .006 : cheer ? Math.abs(Math.sin(rt * 7)) * .006 : 0, z: .15, pose, walk: run ? rt * 24 : null, mood, rx: -(Math.PI / 2) * (1 - kB) });
     }
   },
   SHOTS: [

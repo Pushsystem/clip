@@ -8,4 +8,4 @@ Voice: Microsoft Edge neural text-to-speech, voice th-TH-NiwatNeural, through ed
 Speech check: faster-whisper (MIT), Whisper "small" model (MIT).
 Music: original toy score, synthesised in common/mix.py (no samples). Sound effects: synthesised (common/mix.py, core/audio/sfx.py from the library).
 Font (SIL Open Font License 1.1, from the @fontsource npm package; licence text in common/fonts/): Mitr (Cadson Demak).
-Facts: none — every episode is fiction. Shops, cars and the office are invented; no real brands.
+Facts: the stories are fiction (shops, cars and the office are invented; no real brands). The "รู้หรือไม่?" knowledge cards and narration are checked in FACTS.md.

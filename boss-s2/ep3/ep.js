@@ -3,7 +3,7 @@ import { film, seg, ss, eio, eo, ei, back, lerp, clamp, TAU, A } from './common/
 import { makeCrit, WALK, walkKey } from './common/cast.js';
 const { cut, box, sign, cloud, bangCard, star, drop, page, wallpaper, tiles, wood, rug, sky, PW, PH, txt, rr, sh, blob, crescent, shade, LW, LW2, INK } = A;
 
-const VO = { v1: 1.0, v2: 3.8, v3: 6.4, v4: 8.8, v5: 11.0, v6: 15.9, v7: 17.6, v8: 21.4 };
+const VO = { v1: 0.6, v2: 2.62, v3: 4.51, v4: 6.15, v5: 7.75, v6: 9.1, v7: 11.87, v8: 15.0, v9: 16.94, v10: 20.33, v11: 22.81, v12: 24.44, v13: 26.26 };
 const DUR = 30, OPEN = [.4, 2.0], TURN = [13.4, 15.6];
 const RULE = 4.0, HOUR = [6.4, 8.4], CHART = 8.9, DROWSY = 10.9, NOD = 16.9, LEAVE = [21.7, 25.2];
 
@@ -21,6 +21,8 @@ const STAFF = [['cat', '#5f8fd0', -.015], ['rabbit', '#e8817a', .045], ['duck', 
 let R = {};
 await film({
   ep: 3, title: 'ประชุมเช้า', cloth: '#3f7a3a', coverPose: { pose: 'point', mood: 'smug' },
+  WARP: [[0, 0], [2, 2], [4.0, 2.7], [6.4, 4.5], [8.9, 6.2], [10.9, 7.8], [13.4, 12.6], [15.6, 14.6], [16.9, 16.0], [21.7, 24.4], [30, 30]],
+  FACTS: [[9.1, 12.04, "ผู้ใหญ่ควรนอนคืนละ 7 ชั่วโมงขึ้นไป"], [11.87, 15.17, "นอนไม่พอ สมาธิลดลง ง่วงง่ายตอนกลางวัน"], [16.94, 22.98, "งีบสั้น ๆ ราว 20 นาที ช่วยให้ตื่นตัวขึ้น"]],
   VO, DUR, OPEN, TURN, RISE: { 1: 1.6, 2: TURN[1] - .5 }, FOLD: { 1: TURN[0] - .1, 2: 1e9 },
   pages: () => ({
     sky1: page(x => { wallpaper(x, '#dfe8d8', 'rgba(255,255,255,.3)', 14); x.fillStyle = '#b6c7aa'; x.fillRect(0, PH * .7, PW, PH * .3); }),
@@ -47,6 +49,7 @@ await film({
     R.boss = makeBoss(S);
   },
   update(t, c) {
+    const rt = c.rt;
     if (t > TURN[0] + .3 && t < TURN[1] - .5) R.boss.set({ vis: false });
     const B = R.boss, in1 = t < TURN[0] + .3, in2 = t > TURN[1] - .5;
     R.sp.forEach((o, si) => {
@@ -60,11 +63,11 @@ await film({
       o.staff.forEach((cr, i) => {
         cr.g.visible = on && kt > .05; if (!cr.g.visible) return;
         cr.g.rotation.x = -(Math.PI / 2) * (1 - kt); let key = 'ok', x = STAFF[i][2], rz = 0, y = .012;
-        if (si === 0) { if (t > DROWSY + i * .35) { key = 'sleepy'; rz = Math.sin(t * 1.6 + i) * .12 - .06; y = .008; } }
+        if (si === 0) { if (t > DROWSY + i * .35) { key = 'sleepy'; rz = Math.sin(rt * 1.6 + i) * .12 - .06; y = .008; } }
         else {
           const tl = LEAVE[0] + (2 - i) * .8;
           if (t < NOD + .6) key = 'happy'; else if (t < tl) key = 'shock';
-          else { key = walkKey(t); x = STAFF[i][2] + (t - tl) * .09; y = .012 + Math.abs(Math.sin(t * 8)) * .003; }
+          else { key = walkKey(rt); x = STAFF[i][2] + (t - tl) * .09; y = .012 + Math.abs(Math.sin(rt * 8)) * .003; }
           if (x > .24) cr.g.visible = false;
         }
         cr.show(key); cr.g.position.set(x, y, .125); cr.g.rotation.z = rz;
@@ -73,14 +76,14 @@ await film({
     // the boss: talks and points; in spread 2 he nods off and snores
     if (in1) {
       const k1 = R.sp[0].table.k ?? 0, talk = t > RULE && t < 13;
-      B.set({ vis: k1 > .5, x: -.085, z: .15, pose: talk ? (Math.sin(t * 2.2) > -.3 ? 'point' : 'stand') : 'stand', mood: t > HOUR[0] && t < HOUR[1] ? 'smug' : t > DROWSY ? 'cool' : 'happy', rx: -(Math.PI / 2) * (1 - k1), y: talk ? Math.abs(Math.sin(t * 5)) * .002 : 0 });
+      B.set({ vis: k1 > .5, x: -.085, z: .15, pose: talk ? (Math.sin(rt * 2.2) > -.3 ? 'point' : 'stand') : 'stand', mood: t > HOUR[0] && t < HOUR[1] ? 'smug' : t > DROWSY ? 'cool' : 'happy', rx: -(Math.PI / 2) * (1 - k1), y: talk ? Math.abs(Math.sin(rt * 5)) * .002 : 0 });
     }
     if (in2) {
       const kB = back(seg(t, TURN[1] - .2, TURN[1] + .3), 1.7), nod = seg(t, NOD, NOD + .8);
       const asleep = t > NOD;
-      B.set({ vis: true, x: -.085, z: .15, pose: asleep ? 'stand' : 'point', mood: t < NOD - .2 ? 'smug' : asleep ? 'sleep' : 'tired', rx: -(Math.PI / 2) * (1 - kB), rz: asleep ? -.18 * eio(nod) + Math.sin(t * 1.4) * .04 : 0, y: asleep ? -.004 * nod + Math.sin(t * 2.8) * .0015 : 0, sy: asleep ? 1 + Math.sin(t * 2.8) * .02 : 1 });
+      B.set({ vis: true, x: -.085, z: .15, pose: asleep ? 'stand' : 'point', mood: t < NOD - .2 ? 'smug' : asleep ? 'sleep' : 'tired', rx: -(Math.PI / 2) * (1 - kB), rz: asleep ? -.18 * eio(nod) + Math.sin(rt * 1.4) * .04 : 0, y: asleep ? -.004 * nod + Math.sin(rt * 2.8) * .0015 : 0, sy: asleep ? 1 + Math.sin(rt * 2.8) * .02 : 1 });
     }
-    R.z.forEach((g, i) => { const u = ((t * .45 + i / 5) % 1); const on = (in2 && t > NOD + .8); g.visible = on; g.position.set(-.065 + u * .05 + Math.sin(u * 6 + i) * .01, .1 + u * .09, .18); g.scale.setScalar((.4 + u * .7) * Math.min(1, (1 - u) * 4)); g.rotation.z = Math.sin(t + i) * .3; });
+    R.z.forEach((g, i) => { const u = ((rt * .45 + i / 5) % 1); const on = (in2 && t > NOD + .8); g.visible = on; g.position.set(-.065 + u * .05 + Math.sin(u * 6 + i) * .01, .1 + u * .09, .18); g.scale.setScalar((.4 + u * .7) * Math.min(1, (1 - u) * 4)); g.rotation.z = Math.sin(t + i) * .3; });
     // spread-1 sleepy z's over the staff
   },
   SHOTS: [

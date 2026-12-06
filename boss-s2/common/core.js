@@ -100,7 +100,12 @@ export async function film(EP) {
   const v3 = new THREE.Vector3();
   const toScreen = (obj, lx = 0, ly = 0, lz = 0) => { v3.set(lx, ly, lz); obj.localToWorld(v3); v3.project(cam); return [(v3.x * .5 + .5) * W, (-v3.y * .5 + .5) * H]; };
   const EV = []; const ev = (t, type, o = {}) => EV.push({ t: +t.toFixed(3), type, ...o });
-  const ctx = { THREE, scene, book, S, K, pop, cutMesh, thread, texOf, A, makeBoss, toScreen, ev, cam, POPS, riseOf, T, W, H, blobShadow, particles };
+  // time warp: the scene is authored on its own clock; WARP = [[sceneT, filmT], ...] stretches it to fit the narration
+  const WP = EP.WARP || [[0, 0], [EP.DUR, EP.DUR]];
+  const pw = (a, b, x) => { for (let i = 1; i < WP.length; i++) if (x <= WP[i][a] || i === WP.length - 1) { const [p, q] = [WP[i - 1], WP[i]]; return p[b] + (q[b] - p[b]) * clamp((x - p[a]) / ((q[a] - p[a]) || 1), 0, 1); } };
+  const fwd = x => pw(0, 1, x), inv = x => pw(1, 0, x);
+  const evS = (t, type, o = {}) => { const e = { ...o }; if (e.t1 != null) e.t1 = fwd(e.t1); if (e.dur != null) e.dur = Math.max(.05, fwd(t + e.dur) - fwd(t)); ev(fwd(t), type, e); };
+  const ctx = { THREE, scene, book, S, K, pop, cutMesh, thread, texOf, A, makeBoss, toScreen, ev: evS, fwd, inv, rt: 0, cam, POPS, riseOf, T, W, H, blobShadow, particles };
   await EP.build(ctx);
 
   // ---------------------------------------------------------------- camera: SHOTS = [[t0, [[t, [px,py,pz, tx,ty,tz, aper]], ...]], ...]
@@ -110,14 +115,15 @@ export async function film(EP) {
   // ---------------------------------------------------------------- events
   for (const [id, t] of Object.entries(VO)) ev(t, 'vo', { id, dur: durs[id] || 2 });
   const OPEN = EP.OPEN, TURN = EP.TURN;
-  ev(OPEN[0], 'creak'); ev(OPEN[1] - .15, 'thump');
-  let pc = 0; for (const r of POPS) { if (r.manual || !r.snd) continue; const t0 = RISE[r.spread] + r.d; if (pc++ % (EP.popEvery || 1) === 0) ev(t0 + .08, 'pop', { v: .8 }); }
-  if (TURN) ev(TURN[0] + .3, 'page', { dur: TURN[1] - TURN[0] - .4 });
-  EP.events(ev, ctx);
+  evS(OPEN[0], 'creak'); evS(OPEN[1] - .15, 'thump');
+  let pc = 0; for (const r of POPS) { if (r.manual || !r.snd) continue; const t0 = RISE[r.spread] + r.d; if (pc++ % (EP.popEvery || 1) === 0) evS(t0 + .08, 'pop', { v: .8 }); }
+  if (TURN) evS(TURN[0] + .3, 'page', { dur: TURN[1] - TURN[0] - .4 });
+  EP.events(evS, ctx);
   EV.sort((a, b) => a.t - b.t); window.EV = EV; window.SRT = SUBS;
 
   // ---------------------------------------------------------------- the frame
-  window.render = t => {
+  window.render = tf => {
+    const t = inv(tf); ctx.rt = tf;
     book.setOpen(EP.bookOpen ? EP.bookOpen(t) : Math.PI / 2 * eio(seg(t, OPEN[0], OPEN[1])));
     if (TURN) { book.setLeaf(eio(seg(t, TURN[0], TURN[1]))); book.groundMat.map = t < TURN[0] ? T.ground1 : T.ground2; book.backMat.map = t < TURN[1] ? T.sky1 : T.sky2; }
     for (const r of POPS) {
@@ -129,13 +135,14 @@ export async function film(EP) {
     EP.update(t, ctx);
     const c = camAt(t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); cam.updateProjectionMatrix();
     post.dof.focus = cam.position.distanceTo(new THREE.Vector3(c[3], c[4], c[5])); post.dof.aper = c[6] * 1.4; post.dof.maxCoc = 14;
-    post.vig.uniforms.amt.value = .32; post.vig.uniforms.warm.value = .35; post.vig.uniforms.fade.value = (1 - seg(t, DUR - .6, DUR)) * seg(t, 0, .25);
+    post.vig.uniforms.amt.value = .32; post.vig.uniforms.warm.value = .35; post.vig.uniforms.fade.value = (1 - seg(tf, DUR - .6, DUR)) * seg(tf, 0, .25);
     scene.updateMatrixWorld(true); post.composer.render();
     OX.clearRect(0, 0, W, H); const reads = [];
     for (const [t0, t1, str, anchor] of EP.BUB || []) bubble(t, t0, t1, str, typeof anchor === 'function' ? anchor(t) : anchor, reads);
     for (const a of EP.ACT || []) action(t, a, reads);
+    for (const f of EP.FACTS || []) fact(tf, f, reads);
     if (EP.overlay) EP.overlay(OX, t, reads);
-    if (Q.get('nosubs') !== '1') subtitle(t);
+    if (Q.get('nosubs') !== '1') subtitle(tf);
     window.__reads = reads;
   };
   // ---------------------------------------------------------------- HUD
@@ -173,10 +180,37 @@ export async function film(EP) {
     for (const s of SUBS) {
       const a = Math.min(seg(t, s.t0 - .15, s.t0 + .1), 1 - seg(t, s.t1, s.t1 + .25)); if (a <= 0) continue;
       const x = OX; x.save(); x.globalAlpha = a; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-      let size = 52; x.font = `500 ${size}px ${A.FONT}`; while (x.measureText(s.text).width > 960 && size > 36) { size -= 2; x.font = `500 ${size}px ${A.FONT}`; }
-      x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 16; x.lineWidth = 11; x.strokeStyle = 'rgba(28,18,12,.85)'; x.strokeText(s.text, W / 2, 1560);
-      x.shadowBlur = 0; x.fillStyle = '#fffaf0'; x.fillText(s.text, W / 2, 1560); x.restore();
+      const size = 52; x.font = `500 ${size}px ${A.FONT}`;
+      const lines = wrap(x, s.text, 940), y0 = 1560 - (lines.length - 1) * 66;
+      lines.forEach((ln, i) => { x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 16; x.lineWidth = 11; x.strokeStyle = 'rgba(28,18,12,.85)'; x.strokeText(ln, W / 2, y0 + i * 66);
+        x.shadowBlur = 0; x.fillStyle = '#fffaf0'; x.fillText(ln, W / 2, y0 + i * 66); });
+      x.restore();
     }
+  }
+  // split at the space nearest the middle (Thai lines here always carry spaces between phrases)
+  function wrap(x, str, maxW) {
+    if (x.measureText(str).width <= maxW) return [str];
+    const sp = [...str.matchAll(/ /g)].map(m => m.index); if (!sp.length) return [str];
+    let best = sp[0], bd = 1e9; for (const i of sp) { const d = Math.abs(x.measureText(str.slice(0, i)).width - x.measureText(str.slice(i + 1)).width); if (d < bd) { bd = d; best = i; } }
+    return [str.slice(0, best), ...wrap(x, str.slice(best + 1), maxW)];
+  }
+  // the "did you know?" card: a paper note above the subtitles
+  function fact(t, [t0, t1, str], reads) {
+    if (t < t0 - .05 || t > t1 + .3) return;
+    const k = back(seg(t, t0, t0 + .3), 2) * (1 - ss(seg(t, t1, t1 + .25))); if (k <= 0) return;
+    const x = OX; x.save(); x.font = `600 50px ${A.FONT}`;
+    const lines = wrap(x, str, 860), bw = 960, bh = 120 + lines.length * 64, bx = (W - bw) / 2, by = 1430 - bh;
+    x.translate(W / 2, by + bh); x.scale(k, k); x.rotate(-.012); x.translate(-W / 2, -(by + bh));
+    x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 20; x.shadowOffsetY = 8;
+    x.beginPath(); x.roundRect(bx, by, bw, bh, 28); x.fillStyle = '#fffaf0'; x.fill(); x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.lineWidth = 6; x.strokeStyle = '#3a2a24'; x.stroke();
+    x.font = `700 42px ${A.FONT}`; const tag = 'รู้หรือไม่?', tw = x.measureText(tag).width + 56;
+    x.beginPath(); x.roundRect(bx + 36, by - 34, tw, 70, 35); x.fillStyle = '#ffd21f'; x.fill(); x.stroke();
+    x.fillStyle = '#3a2a24'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(tag, bx + 64, by + 2);
+    x.font = `600 50px ${A.FONT}`; x.textAlign = 'center';
+    lines.forEach((ln, i) => x.fillText(ln, W / 2, by + 86 + i * 64));
+    x.restore();
+    if (k > .9) reads.push({ id: 'fact:' + str, text: str, x0: bx + 40, y0: by + 50, x1: bx + bw - 40, y1: by + bh - 20 });
   }
   window.TEXTS = () => (window.__reads || []).slice();
   window.DBG = { book, cam, THREE, ctx };

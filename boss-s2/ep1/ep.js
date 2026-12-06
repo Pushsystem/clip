@@ -2,7 +2,7 @@
 import { film, seg, ss, eio, eo, ei, back, lerp, clamp, spring, TAU, A } from './common/core.js';
 const { cut, box, sign, cloud, bangCard, star, page, wallpaper, tiles, wood, rug, sky, gx, gz, PW, PH, txt, rr, sh, blob, crescent, shade, LW, LW2, INK } = A;
 
-const VO = { v1: 1.0, v2: 4.0, v3: 6.6, v4: 9.0, v5: 12.1, v6: 18.3, v7: 20.5, v8: 24.3 };
+const VO = { v1: 0.6, v2: 3.15, v3: 5.15, v4: 7.78, v5: 9.47, v6: 11.72, v7: 13.36, v8: 16.32, v9: 18.54, v10: 20.69, v11: 23.31, v12: 25.39 };
 const DUR = 30, OPEN = [.4, 2.0], TURN = [15.7, 17.9];
 const EGG_T = [7.2, 7.75], KNOB = [9.3, 9.8], SMOKE = 10.6, ALARM = [12.6, 15.3];
 const RIDER = [18.6, 19.8, 22.4, 23.4], EAT = [21.6, 24.0], STARS = [24.9, 25.25, 25.6, 25.95, 26.3];
@@ -56,6 +56,8 @@ const pictureFrame = () => box(.05, .04, '#ffcf3f', { dx: 0, dy: 10, draw: (x, W
 let R = {};
 await film({
   ep: 1, title: 'บอสเข้าครัว', cloth: '#8c2a32', coverPose: { pose: 'hold', mood: 'happy' },
+  WARP: [[0, 0], [2, 2], [4, 3.2], [7.2, 8.3], [9.3, 11.9], [12.6, 16.5], [15.3, 19.6], [17.9, 21.6], [21.5, 23.0], [24.9, 25.0], [30, 30]],
+  FACTS: [[5.15, 7.93, "ไข่ไก่ 1 ฟอง มีโปรตีนราว 6 กรัม"], [9.47, 11.87, "เปลือกไข่คือแคลเซียมคาร์บอเนต สารเดียวกับชอล์ก"], [13.36, 16.47, "ทอดไข่เจียวใช้ไฟกลาง จะไม่ไหม้นอกดิบใน"], [18.54, 20.84, "กดปุ่มทดสอบเครื่องตรวจจับควัน เดือนละครั้ง"]],
   VO, DUR, OPEN, TURN, RISE: { 1: 1.6, 2: TURN[1] - .5 }, FOLD: { 1: TURN[0] - .1, 2: 1e9 },
   pages: () => ({
     sky1: page(x => { wallpaper(x, '#f6e6c8', 'rgba(255,255,255,.0)', 2); tiles(x, '#ffffff', '#d9eef0', 26); x.fillStyle = 'rgba(0,0,0,.0)';
@@ -91,12 +93,13 @@ await film({
     R.review = (() => { const g = new THREE.Group(); g.add(cutMesh(sign(.1, .024, 'รีวิว: ฝีมือบอสเอง', { col: '#fffaf0', shade: '#e0d6c0' }))); g.position.set(0, .17, .012); K.add(g); return g; })();
   },
   update(t, c) {
+    const rt = c.rt;
     const B = R.boss, k1 = R.counter.k ?? 0;
     // --- spread 1
     const in1 = t < TURN[0] + .3;
     R.knob.visible = R.knobL.visible = in1 && k1 > .9; R.knob.rotation.z = -lerp(0, 2.4, eio(seg(t, KNOB[0], KNOB[1])));
     const heat = t < KNOB[1] ? .35 : lerp(.35, 1.6, eo(seg(t, KNOB[1], KNOB[1] + .6)));
-    R.flame.visible = in1 && t > 5 && k1 > .9; R.flame.scale.set(.8 + heat * .2 + Math.sin(t * 31) * .03, heat * (1 + Math.sin(t * 23) * .08), 1);
+    R.flame.visible = in1 && t > 5 && k1 > .9; R.flame.scale.set(.8 + heat * .2 + Math.sin(rt * 31) * .03, heat * (1 + Math.sin(rt * 23) * .08), 1);
     const panV = t < EGG_T[1] ? 0 : t < 11.4 ? 1 : 2;
     R.pans.forEach((g, i) => { g.visible = in1 && k1 > .5 && i === panV; g.rotation.x = -(Math.PI / 2) * (1 - k1); });
     // the egg: in the boss's hands, then thrown in an arc into the pan
@@ -107,16 +110,16 @@ await film({
     else R.egg.position.set(lerp(bx, .015, eu), lerp(.083, .075, eu) + Math.sin(eu * Math.PI) * .05, lerp(.146, .1, eu));
     R.egg.rotation.z = eu * 9;
     // smoke rises from the pan, then fills the kitchen
-    R.smoke.forEach((g, i) => { const t0 = SMOKE + i * .55, u = ((t - t0) % 3.3) / 3.3; g.visible = in1 && t > t0; if (!g.visible) return; g.position.set(.015 + Math.sin(i * 2.1 + u * 3) * .03, .08 + u * .17, .09 - i * .004); g.scale.setScalar(.4 + u * 1.3 + (t > ALARM[0] ? .4 : 0)); });
+    R.smoke.forEach((g, i) => { const t0 = SMOKE + i * .55, u = ((rt - t0) % 3.3) / 3.3; g.visible = in1 && t > t0; if (!g.visible) return; g.position.set(.015 + Math.sin(i * 2.1 + u * 3) * .03, .08 + u * .17, .09 - i * .004); g.scale.setScalar(.4 + u * 1.3 + (t > ALARM[0] ? .4 : 0)); });
     // smoke alarm: blinks + shakes
     const ring = t > ALARM[0] && t < ALARM[1];
-    R.alarmOn.g.visible = R.alarm.g.visible && ring && Math.sin(t * 18) > 0; R.alarm.g.rotation.z = ring ? Math.sin(t * 50) * .08 : 0; R.alarmOn.g.rotation.z = R.alarm.g.rotation.z;
+    R.alarmOn.g.visible = R.alarm.g.visible && ring && Math.sin(rt * 18) > 0; R.alarm.g.rotation.z = ring ? Math.sin(rt * 50) * .08 : 0; R.alarmOn.g.rotation.z = R.alarm.g.rotation.z;
     // the boss: walks in with the egg, throws it, points at the knob, panics in the smoke
     if (in1) {
       const walking = t > 3.0 && t < 4.8, panic = t > ALARM[0];
-      const pose = walking ? 'walk' : t < EGG_T[0] ? 'hold' : t < EGG_T[0] + .5 ? 'cheer' : (t > KNOB[0] - .3 && t < KNOB[1] + .8) ? 'point' : panic ? (Math.sin(t * 9) > 0 ? 'cheer' : 'hold') : 'stand';
+      const pose = walking ? 'walk' : t < EGG_T[0] ? 'hold' : t < EGG_T[0] + .5 ? 'cheer' : (t > KNOB[0] - .3 && t < KNOB[1] + .8) ? 'point' : panic ? (Math.sin(rt * 9) > 0 ? 'cheer' : 'hold') : 'stand';
       const mood = panic ? 'shock' : t > EGG_T[1] && t < EGG_T[1] + 1 ? 'happy' : 'cool';
-      B.set({ vis: t > 2.9 && k1 > .5, x: bx, z: .145, pose: walking ? 'walk' : pose, walk: walking ? (bx + .2) / .018 * Math.PI : null, mood, rx: -(Math.PI / 2) * (1 - k1), y: panic ? Math.abs(Math.sin(t * 9)) * .006 : 0 });
+      B.set({ vis: t > 2.9 && k1 > .5, x: bx, z: .145, pose: walking ? 'walk' : pose, walk: walking ? (bx + .2) / .018 * Math.PI : null, mood, rx: -(Math.PI / 2) * (1 - k1), y: panic ? Math.abs(Math.sin(rt * 9)) * .006 : 0 });
     }
     const kb = back(seg(t, ALARM[0] + .1, ALARM[0] + .35), 2.2) * (1 - seg(t, 14.8, 15.1)); R.bang.visible = kb > .01; R.bang.position.set(bx + .03, .115, .15); R.bang.scale.setScalar(Math.max(kb, .001));
     // --- spread 2
@@ -124,16 +127,16 @@ await film({
     R.plate.visible = in2 && t > EAT[0]; R.plate.scale.setScalar(Math.max(.001, back(seg(t, EAT[0], EAT[0] + .4), 2)));
     // rider slides in on a pull strip, hands over the bag, leaves
     const rIn = eio(seg(t, RIDER[0], RIDER[1])), rOut = ei(seg(t, RIDER[2], RIDER[3]));
-    R.rider.visible = in2 && t > RIDER[0] && t < RIDER[3]; R.rider.position.set(lerp(.32, .1, rIn) + rOut * .3, Math.abs(Math.sin(t * 20)) * .001 * (rIn < 1 || rOut > 0 ? 1 : 0), .2);
+    R.rider.visible = in2 && t > RIDER[0] && t < RIDER[3]; R.rider.position.set(lerp(.32, .1, rIn) + rOut * .3, Math.abs(Math.sin(rt * 20)) * .001 * (rIn < 1 || rOut > 0 ? 1 : 0), .2);
     const bu = seg(t, 20.9, 21.5); R.bag.visible = in2 && t > RIDER[0] && t < EAT[0];
     R.bag.position.set(lerp(R.rider.position.x - .01, -.0, eio(bu)), lerp(.058, .043, eio(bu)) + Math.sin(bu * Math.PI) * .02, lerp(.205, .155, bu));
     if (in2) {
       const eating = t > EAT[0] + .2 && t < EAT[1];
-      const pose = t < RIDER[1] ? 'stand' : t < 21.0 ? 'hold' : eating ? (Math.sin(t * 7) > 0 ? 'eat' : 'stand') : t > STARS[0] ? 'cheer' : 'stand';
+      const pose = t < RIDER[1] ? 'stand' : t < 21.0 ? 'hold' : eating ? (Math.sin(rt * 7) > 0 ? 'eat' : 'stand') : t > STARS[0] ? 'cheer' : 'stand';
       const kB = back(seg(t, TURN[1] - .2, TURN[1] + .3), 1.7);
       B.set({ vis: true, x: -.035, z: .12, pose, mood: eating ? 'chew' : t > STARS[0] ? 'happy' : 'cool', rx: -(Math.PI / 2) * (1 - kB) });
     }
-    R.stars.forEach((g, i) => { const k = back(seg(t, STARS[i], STARS[i] + .3), 2.4); g.visible = in2 && k > .01; g.scale.setScalar(Math.max(k, .001)); g.rotation.z = Math.sin(t * 2 + i) * .1; });
+    R.stars.forEach((g, i) => { const k = back(seg(t, STARS[i], STARS[i] + .3), 2.4); g.visible = in2 && k > .01; g.scale.setScalar(Math.max(k, .001)); g.rotation.z = Math.sin(rt * 2 + i) * .1; });
     const kr = back(seg(t, 26.6, 27.0), 2); R.review.visible = in2 && kr > .01; R.review.scale.setScalar(Math.max(kr, .001));
   },
   SHOTS: [

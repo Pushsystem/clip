@@ -3,7 +3,7 @@ import { film, seg, ss, eio, eo, ei, back, lerp, clamp, TAU, A } from './common/
 import { makeCrit, WALK, walkKey } from './common/cast.js';
 const { cut, box, sign, cloud, bangCard, star, drop, page, wallpaper, tiles, wood, rug, sky, PW, PH, txt, rr, sh, blob, crescent, shade, LW, LW2, INK } = A;
 
-const VO = { v1: 1.0, v2: 3.7, v3: 6.3, v4: 8.8, v5: 10.4, v6: 15.6, v7: 17.4, v8: 21.4 };
+const VO = { v1: 0.6, v2: 2.91, v3: 5.12, v4: 7.22, v5: 9.75, v6: 10.87, v7: 12.31, v8: 15.47, v9: 17.54, v10: 21.3, v11: 24.09 };
 const DUR = 30, OPEN = [.4, 2.0], TURN = [12.8, 15.0];
 const ARRIVE = [3.2, 4.6], VIP = 6.4, CUT = [6.9, 8.1], RULE = 10.2, BACKW = [10.9, 12.4];
 const SOLD = 17.9, NOODLE = 21.6;
@@ -21,6 +21,8 @@ const Q = [['dog', '#ff8a5a', .045], ['cat', '#7ad36a', .005], ['duck', '#9a6fc0
 let R = {};
 await film({
   ep: 4, title: 'พักเที่ยง', cloth: '#6a3a8c', coverPose: { pose: 'eat', mood: 'chew' },
+  WARP: [[0, 0], [2, 2], [3.2, 2.6], [4.6, 3.9], [6.4, 5.2], [8.1, 6.9], [10.2, 7.6], [12.4, 9.4], [12.8, 9.6], [15.0, 11.3], [17.9, 11.9], [21.6, 15.6], [30, 30]],
+  FACTS: [[12.31, 15.57, "ข้าวมันไก่ มีรากมาจากอาหารของชาวไหหลำ"], [17.54, 21.4, "บะหมี่กึ่งสำเร็จรูป คิดค้นที่ญี่ปุ่น ปี 1958"], [21.3, 27.94, "WHO แนะนำ: โซเดียมไม่เกิน 2,000 มก./วัน"]],
   VO, DUR, OPEN, TURN, RISE: { 1: 1.6, 2: TURN[1] - .5 }, FOLD: { 1: TURN[0] - .1, 2: 1e9 },
   pages: () => ({
     sky1: page(x => { sky(x, '#8fd0f0', '#e6f4f8'); x.fillStyle = '#c9b8a0'; x.fillRect(0, PH * .72, PW, PH * .28); }),
@@ -50,6 +52,7 @@ await film({
     R.boss = makeBoss(S);
   },
   update(t, c) {
+    const rt = c.rt;
     if (t > TURN[0] + .3 && t < TURN[1] - .5) R.boss.set({ vis: false });
     const B = R.boss, in1 = t < TURN[0] + .3, in2 = t > TURN[1] - .5;
     const fold1 = ss(seg(t, TURN[0] - .1, TURN[0] + .3));
@@ -59,33 +62,33 @@ await film({
       v.g.visible = on && kc > .05; v.g.rotation.x = -(Math.PI / 2) * (1 - kc);
       if (si === 0) v.show(t > 8.9 && t < 10.6 ? 'point' : t > CUT[1] ? 'happy' : 'ok');
       else v.show(t < SOLD - .3 ? 'ok' : t < 20 ? 'hold' : 'sad');
-      v.g.position.y = .02 + (si === 0 && t > 8.9 && t < 10.6 ? Math.abs(Math.sin(t * 8)) * .003 : 0);
+      v.g.position.y = .02 + (si === 0 && t > 8.9 && t < 10.6 ? Math.abs(Math.sin(rt * 8)) * .003 : 0);
     });
     // the queue — shocked when the boss cuts in, pleased when he walks back
     const kq = R.sp[0].cart.k ?? 0;
-    R.queue.forEach((cr, i) => { cr.g.visible = in1 && kq > .05; cr.g.rotation.x = -(Math.PI / 2) * Math.max(1 - kq, fold1); cr.show(t > CUT[0] + i * .12 && t < RULE + .6 ? 'shock' : t > BACKW[0] ? 'happy' : 'ok'); cr.g.position.y = t > BACKW[0] ? Math.abs(Math.sin(t * 6 + i)) * .003 : 0; });
-    const kr = back(seg(t, RULE, RULE + .35), 2) * (1 - fold1); R.rule.visible = in1 && kr > .01; R.rule.scale.setScalar(Math.max(kr, .001)); R.rule.rotation.z = Math.sin(t * 2) * .03;
+    R.queue.forEach((cr, i) => { cr.g.visible = in1 && kq > .05; cr.g.rotation.x = -(Math.PI / 2) * Math.max(1 - kq, fold1); cr.show(t > CUT[0] + i * .12 && t < RULE + .6 ? 'shock' : t > BACKW[0] ? 'happy' : 'ok'); cr.g.position.y = t > BACKW[0] ? Math.abs(Math.sin(rt * 6 + i)) * .003 : 0; });
+    const kr = back(seg(t, RULE, RULE + .35), 2) * (1 - fold1); R.rule.visible = in1 && kr > .01; R.rule.scale.setScalar(Math.max(kr, .001)); R.rule.rotation.z = Math.sin(rt * 2) * .03;
     // boss in spread 1
     let bx = -.13, pose = 'stand', mood = 'cool', walk = null, face = 1, by = 0;
-    if (t < ARRIVE[1]) { bx = lerp(-.22, -.125, eio(seg(t, ARRIVE[0], ARRIVE[1]))); pose = t > ARRIVE[0] ? 'walk' : 'stand'; walk = t * 10; }
+    if (t < ARRIVE[1]) { bx = lerp(-.22, -.125, eio(seg(t, ARRIVE[0], ARRIVE[1]))); pose = t > ARRIVE[0] ? 'walk' : 'stand'; walk = rt * 10; }
     else if (t < CUT[0]) { pose = t > VIP ? 'cheer' : 'stand'; mood = t > VIP ? 'smug' : t > 5.2 ? 'tired' : 'cool'; }
-    else if (t < CUT[1]) { const u = seg(t, CUT[0], CUT[1]); bx = lerp(-.125, .075, eio(u)); pose = 'walk'; walk = t * 10; mood = 'smug'; }
+    else if (t < CUT[1]) { const u = seg(t, CUT[0], CUT[1]); bx = lerp(-.125, .075, eio(u)); pose = 'walk'; walk = rt * 10; mood = 'smug'; }
     else if (t < BACKW[0]) { bx = .075; pose = t > RULE + .3 ? 'stand' : 'cheer'; mood = t > RULE + .2 ? 'shock' : 'smug'; }
-    else { const u = seg(t, BACKW[0], BACKW[1]); bx = lerp(.075, -.13, eio(u)); pose = u < 1 ? 'walk' : 'stand'; walk = t * 8; face = u < 1 ? -1 : 1; mood = 'tired'; }
+    else { const u = seg(t, BACKW[0], BACKW[1]); bx = lerp(.075, -.13, eio(u)); pose = u < 1 ? 'walk' : 'stand'; walk = rt * 8; face = u < 1 ? -1 : 1; mood = 'tired'; }
     if (in1) B.set({ vis: t > ARRIVE[0] - .1 && kq > .5, x: bx, y: by, z: .165, pose, mood, walk, face, rx: -(Math.PI / 2) * fold1 });
     const holdVip = in1 && t > VIP && t < RULE + .3;
-    const kv = back(seg(t, VIP, VIP + .3), 2.2); R.vip.visible = holdVip && kv > .01; R.vip.position.set(bx - .002, .105 + Math.abs(Math.sin(t * 6)) * .003, .17); R.vip.scale.setScalar(Math.max(kv, .001)); R.vip.rotation.z = Math.sin(t * 4) * .1;
+    const kv = back(seg(t, VIP, VIP + .3), 2.2); R.vip.visible = holdVip && kv > .01; R.vip.position.set(bx - .002, .105 + Math.abs(Math.sin(rt * 6)) * .003, .17); R.vip.scale.setScalar(Math.max(kv, .001)); R.vip.rotation.z = Math.sin(rt * 4) * .1;
     // --- spread 2: sold out, noodles instead
-    const ks = back(seg(t, SOLD, SOLD + .35), 2.2); R.sold.visible = in2 && ks > .01; R.sold.scale.setScalar(Math.max(ks, .001)); R.sold.rotation.z = Math.sin(t * 2) * .05;
+    const ks = back(seg(t, SOLD, SOLD + .35), 2.2); R.sold.visible = in2 && ks > .01; R.sold.scale.setScalar(Math.max(ks, .001)); R.sold.rotation.z = Math.sin(rt * 2) * .05;
     const kn = back(seg(t, NOODLE, NOODLE + .3), 2.2), eating = t > NOODLE + .6;
     if (in2) {
       const kB = back(seg(t, TURN[1] - .2, TURN[1] + .3), 1.7);
-      const pose2 = t < SOLD ? (t > 16.4 ? 'cheer' : 'stand') : t < NOODLE ? 'stand' : eating ? (Math.sin(t * 7) > 0 ? 'eat' : 'hold') : 'hold';
+      const pose2 = t < SOLD ? (t > 16.4 ? 'cheer' : 'stand') : t < NOODLE ? 'stand' : eating ? (Math.sin(rt * 7) > 0 ? 'eat' : 'hold') : 'hold';
       const mood2 = t < 16.4 ? 'tired' : t < SOLD ? 'happy' : t < NOODLE ? 'shock' : eating ? 'chew' : 'cool';
-      B.set({ vis: true, x: t < NOODLE - .6 ? .03 : lerp(.03, -.04, eio(seg(t, NOODLE - .6, NOODLE))), y: t > 16.4 && t < SOLD ? Math.abs(Math.sin(t * 7)) * .006 : 0, z: .165, pose: pose2, mood: mood2, walk: null, rx: -(Math.PI / 2) * (1 - kB) });
+      B.set({ vis: true, x: t < NOODLE - .6 ? .03 : lerp(.03, -.04, eio(seg(t, NOODLE - .6, NOODLE))), y: t > 16.4 && t < SOLD ? Math.abs(Math.sin(rt * 7)) * .006 : 0, z: .165, pose: pose2, mood: mood2, walk: null, rx: -(Math.PI / 2) * (1 - kB) });
     }
-    R.cup.visible = in2 && kn > .01; R.cup.scale.setScalar(Math.max(kn, .001)); R.cup.position.set(-.04, .038 + (eating && Math.sin(t * 7) > 0 ? .01 : 0), .175);
-    R.steam.forEach((g, i) => { const u = ((t * .9 + i / 3) % 1); g.visible = R.cup.visible && kn > .9; g.position.set(-.045 + i * .005 + Math.sin(u * 5 + i) * .002, R.cup.position.y + .014 + u * .012, .174); g.scale.setScalar(.6 - u * .3); });
+    R.cup.visible = in2 && kn > .01; R.cup.scale.setScalar(Math.max(kn, .001)); R.cup.position.set(-.04, .038 + (eating && Math.sin(rt * 7) > 0 ? .01 : 0), .175);
+    R.steam.forEach((g, i) => { const u = ((rt * .9 + i / 3) % 1); g.visible = R.cup.visible && kn > .9; g.position.set(-.045 + i * .005 + Math.sin(u * 5 + i) * .002, R.cup.position.y + .014 + u * .012, .174); g.scale.setScalar(.6 - u * .3); });
     const kb = back(seg(t, SOLD + .1, SOLD + .35), 2.4) * (1 - seg(t, 19.6, 19.9)); R.bang.visible = in2 && kb > .01; R.bang.position.set(-.005, .122, .18); R.bang.scale.setScalar(Math.max(kb, .001));
   },
   SHOTS: [
