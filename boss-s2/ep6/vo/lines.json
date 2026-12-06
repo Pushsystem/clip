@@ -1,0 +1,76 @@
+[
+ {
+  "id": "v1",
+  "text": "ตอนที่หก เลิกงานแล้ว บอสแวะซูเปอร์มาร์เก็ต",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "ตอนที่ 6 เลิกงานแล้ว Boss และ Supermarket"
+ },
+ {
+  "id": "v2",
+  "text": "ตั้งใจซื้อ แค่นมกล่องเดียว",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v3",
+  "text": "แต่บอสหิวมาก",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%",
+  "asr": "แต่บอสอยู่มาก"
+ },
+ {
+  "id": "v4",
+  "text": "ขนมชิ้นนี้ก็ดี ชิ้นนั้นก็น่ากิน",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v5",
+  "text": "รู้ไหม จดรายการก่อนไปซื้อของ ช่วยไม่ให้ซื้อเกิน",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v6",
+  "text": "และดูฉลากหวาน มัน เค็ม บนกล่องด้วย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v7",
+  "text": "ซึ่งบอกพลังงาน น้ำตาล ไขมัน และโซเดียม ในแต่ละห่อ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v8",
+  "text": "องค์การอนามัยโลกแนะนำ น้ำตาลไม่ควรเกินวันละหกช้อนชา",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v9",
+  "text": "กลับถึงบ้าน รถเข็นเต็มไปด้วยขนม",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v10",
+  "text": "แต่นมกล่องเดียว ที่ตั้งใจซื้อ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v11",
+  "text": "บอสลืม!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ },
+ {
+  "id": "v12",
+  "text": "ใครเคยเป็นแบบบอสบ้าง คอมเมนต์มาเลย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+0%"
+ }
+]
