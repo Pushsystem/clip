@@ -65,7 +65,7 @@ await film({
   ep: 3, title: 'เดทแรก',
   start: 1.0, gaps: { v4: 1.5, v7: .7 },
   shots: [
-    [0, 'plan'], ['v2', 'fact'], ['v3', 'go'], ['v3e+.15', 'press'], ['v3e+.45', 'open'],
+    [0, 'plan'], ['v2', 'fact'], ['v3+.3', 'go'], ['v3e+.15', 'press'], ['v3e+.45', 'open'],
     ['v4-.2', 'lava', { w: 'lava' }], ['v5-.15', 'ice', { w: 'wind' }], ['v6-.15', 'sea', { w: 'water' }],
     ['v7-.2', 'stall', { w: 'noodle' }], ['v8', 'bossCU', { w: 'noodle' }], ['v9', 'eat', { w: 'noodle' }], ['v10', 'bitCU', { w: 'noodle' }],
   ],
