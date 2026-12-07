@@ -62,8 +62,7 @@
   "text": "แต่ดอกไม้ไฟเมื่อกี้ ก็สวยดีนะ",
   "voice": "en-US-EmmaMultilingualNeural",
   "rate": "+0%",
-  "pitch": "+0Hz",
-  "asr": "ไม่ต้องใช้ remote เลยครับ"
+  "pitch": "+0Hz"
  },
  {
   "id": "v9",
@@ -76,7 +75,7 @@
  {
   "id": "v10",
   "who": "M",
-  "text": "ยกเว้นตัวสะกด",
+  "text": "ยกเว้นตรงที่สะกดผิด",
   "voice": "en-US-EmmaMultilingualNeural",
   "rate": "+0%",
   "pitch": "+0Hz"
@@ -87,7 +86,8 @@
   "text": "ไม่ต้องใช้รีโมตเลยครับ",
   "voice": "th-TH-NiwatNeural",
   "rate": "+10%",
-  "pitch": "+30Hz"
+  "pitch": "+30Hz",
+  "asr": "ไม่ต้องใช้ remote เลยครับ"
  },
  {
   "id": "v12",
