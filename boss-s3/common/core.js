@@ -80,11 +80,11 @@ export async function film(EP) {
   const LINE = Object.fromEntries(LINES.map(l => [l.id, l]));
   const vdur = id => DURS[id] ?? (LINE[id].text.length * .07);
   // dialogue times: back to back
-  const VO = {}; let tt = EP.start ?? 1.0;
-  LINES.forEach((l, i) => { if (i) tt += (EP.gaps?.[l.id] ?? .15); VO[l.id] = +tt.toFixed(3); tt += vdur(l.id); });
+  const VO = {}; let tt = EP.start ?? 1.6;
+  LINES.forEach((l, i) => { if (i) tt += (EP.gaps?.[l.id] ?? (EP.gap ?? .3)); VO[l.id] = +tt.toFixed(3); tt += vdur(l.id); });
   const speechEnd = tt;
-  const DUR = EP.dur ?? +(speechEnd + (EP.tail ?? 2.4)).toFixed(2);
-  const ENDCARD = DUR - (EP.endLen ?? 1.6);
+  const DUR = EP.dur ?? +(speechEnd + (EP.tail ?? 3.2)).toFixed(2);
+  const ENDCARD = DUR - (EP.endLen ?? 2.2);
   const T = s => {
     if (typeof s === 'number') return s;
     if (s === 'end') return ENDCARD;
@@ -170,7 +170,7 @@ export async function film(EP) {
   const SUBS = LINES.map((l, i) => {
     const t0 = VO[l.id], d = vdur(l.id), txt = l.sub || l.text;
     let t1 = t0 + Math.max(d + .35, .9 + txt.length / 17);
-    const nx = i + 1 < LINES.length ? VO[LINES[i + 1].id] : ENDCARD; t1 = Math.min(t1, Math.max(nx + .6, t0 + d + .2));
+    const nx = i + 1 < LINES.length ? VO[LINES[i + 1].id] : ENDCARD; t1 = Math.min(t1, Math.max(nx - .02, t0 + d + .1));
     const cut = CUTS.find(x => x > t0 + .1); if (cut && t1 > cut) t1 = Math.max(cut - .02, t0 + d + .1);
     return { id: l.id, t0, t1, who: l.who, text: txt };
   });
@@ -182,7 +182,7 @@ export async function film(EP) {
     return best > 0 ? [str.slice(0, best), str.slice(best + 1)] : [str.slice(0, Math.ceil(mid)), str.slice(Math.ceil(mid))];
   }
   function subs(t) {
-    const act = SUBS.filter(s => t >= s.t0 && t < s.t1).slice(-2);
+    const act = SUBS.filter(s => t >= s.t0 && t < s.t1).slice(-1);
     let y = SUB_BASE;
     for (let i = act.length - 1; i >= 0; i--) {
       const s = act[i], a = i === act.length - 1 ? 1 : .7, lines = wrapSub(s.text), [nm, col] = WHO[s.who];

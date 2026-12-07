@@ -27,7 +27,7 @@ function bandage(c, P) { const [hx, hy] = c.bossHand(P); push(); translate(hx, h
 
 await film({
   ep: 1, title: 'รักแรกพบ',
-  start: 1.0, gaps: { v7: 1.7, v9: 1.0 },
+  gaps: { v7: 1.7, v9: 1.0 },
   shots: [
     [0, 'two'], ['v2+.7', 'window'], ['v4', 'bossCU'], ['v5', 'bitCU'], ['v6', 'remote'], ['v6e+.05', 'press'], ['v6e+.4', 'open'],
     ['v7-.2', 'jungle', { w: 'jungle' }], ['v8', 'grab', { w: 'jungle' }], ['v9-.15', 'fact'], ['v10+.4', 'bitten'], ['v11', 'give'], ['v12', 'bitCU2'], ['v13-.1', 'final'],

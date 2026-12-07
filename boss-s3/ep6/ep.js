@@ -29,7 +29,7 @@ const crossed = { armR: { h: [-50, 60], bend: 40 }, armL: { h: [50, 60], bend: -
 
 await film({
   ep: 6, title: 'ลืมนัด',
-  start: 1.0, gaps: { v4: 1.3 },
+  gaps: { v4: 1.3, v5: .6, v6: .6, v9: .5, v10: .8 },
   shots: [
     [0, 'angry'], ['v2', 'bitCU'], ['v3', 'remote'], ['v3e+.05', 'press'], ['v3e+.35', 'rewind'],
     ['v4-.2', 'pj', { w: 'party' }], ['v5-.15', 'early', { w: 'wind' }], ['v6-.15', 'three', { w: 'party' }],

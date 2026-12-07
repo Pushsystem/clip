@@ -25,14 +25,14 @@ function cloud(x, y, s, bite, t) { push(); translate(x, y); scale(s);
 
 await film({
   ep: 7, title: 'ขอโทษ',
-  start: 1.0, gaps: { v2: .6 },
+  gaps: { v2: .6, v3: .6, v4: .6, v6: .8, v8: .4, v11: .5, v12: .7 }, tail: 3.8,
   shots: [
     [0, 'plan'], ['v1e+.05', 'press'], ['v1e+.3', 'spell', { w: 'wind' }], ['v3', 'balloon', { w: 'wind' }], ['v4', 'cloud', { w: 'wind' }],
-    ['v5-.1', 'fact'], ['v6+.5', 'sorry'], ['v7', 'miwCU'], ['v8', 'bitCU'], ['v9', 'drawer'],
+    ['v5-.1', 'fact'], ['v6+.5', 'sorry'], ['v7', 'miwCU'], ['v8', 'fond'], ['v9', 'hope'], ['v10', 'tease'], ['v11', 'bitCU'], ['v12', 'drawer'],
   ],
   subCuts: ['v3', 'v4'],
   cues: [{ name: 'under', t0: 0, t1: 'v1e' }, { name: 'montage', t0: 'v1e+.3', t1: 'v4e+.1', hits: ['v2', 'v3', 'v4'], hard: true, silence: .4 },
-    { name: 'under', t0: 'v5', t1: 'v6+.5' }, { name: 'love', t0: 'v6+.5', t1: 'v8' }, { name: 'theme', t0: 'v8', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
+    { name: 'under', t0: 'v5', t1: 'v6+.5' }, { name: 'love', t0: 'v6+.5', t1: 'v11' }, { name: 'theme', t0: 'v11', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
   draw: {
     plan(t, tq, o, c) {
       c.cam(lerp(520, 400, ss(seg(t, o.t0 + 1, o.t1))), 1060, lerp(1.05, 1.6, ss(seg(t, o.t0 + 1, o.t1))));
@@ -73,6 +73,20 @@ await film({
       c.cam(760, 900, 2.2); c.home(t, { miwWin: 0 });
       c.miw(c.Mw(t, { x: 790, face: -1, look: [-.6, .1], blush: 1, hearts: tq > o.t0 + .5 ? 1 : 0, headTilt: .08 }), t);
     },
+    fond(t, tq, o, c) {
+      c.cam(560, 1040, 1.3); c.home(t, { miwWin: 0 });
+      c.boss(c.B(t, { x: 330, glasses: 'off', look: [.6, 0], blush: .5 }));
+      c.miw(c.Mw(t, { x: 790, face: -1, look: [-.6, -.1], blush: 1, headTilt: .06 }), t);
+    },
+    hope(t, tq, o, c) {
+      c.cam(330, 1020, 2.05); c.home(t, { miwWin: 0 });
+      c.boss(c.B(t, { x: 330, glasses: 'off', look: [.4, -.3], brow: .5, blush: 1, armR: { h: [80, -40], bend: 30, fist: true } }));
+    },
+    tease(t, tq, o, c) {
+      c.cam(600, 1060, 1.3); c.home(t, { miwWin: 0 });
+      c.boss(c.B(t, { x: 330, glasses: 'off', look: [.6, .1], brow: .6, sweat: t * 1.5, jit: tq > o.t0 + .4 ? (hash(Math.floor(t * 12)) - .5) * 4 : 0 }));
+      c.miw(c.Mw(t, { x: 790, face: -1, look: [-.6, 0], blush: .6, headTilt: -.08, armR: { h: [-60, -120], bend: 20 } }), t);
+    },
     bitCU(t, tq, o, c) {
       c.cam(700, 980, 2.1); c.home(t);
       c.bit(c.Bt(t, { x: 700, y: 1180, mood: 'happy', look: [-.5, 0], armR: { h: [60, -60], bend: 20 } }), t);
@@ -91,6 +105,6 @@ await film({
     ev('v1e+.12', 'click'); ev('v1e+.32', 'portalOpen'); ev('v1e+.4', 'rocket', { v: .6 });
     ev('v2-.25', 'firework'); ev('v2-.05', 'firework', { v: .7 }); ev('v2+.2', 'kazoo', { v: .8 });
     ev('v3', 'squeak', { v: .5 }); ev('v4+.2', 'chomp'); ev('v4+.5', 'chomp', { v: .7 });
-    ev('v6+1.0', 'cloth', { v: .5 }); ev('v6+1.4', 'thud', { v: .3 }); ev('v7+.5', 'chime'); ev('v9+.1', 'cloth'); ev('v9+.7', 'slam', { v: .4 }); ev('v9+.9', 'heartbeat', { v: .5 });
+    ev('v6+1.0', 'cloth', { v: .5 }); ev('v6+1.4', 'thud', { v: .3 }); ev('v7+.5', 'chime'); ev('v9+.2', 'boing', { v: .5 }); ev('v10e', 'kazoo', { v: .6 }); ev('v12+.1', 'cloth'); ev('v12+.7', 'slam', { v: .4 }); ev('v12+.9', 'heartbeat', { v: .5 });
   },
 });

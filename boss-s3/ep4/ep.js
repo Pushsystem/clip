@@ -39,11 +39,11 @@ function parapet() { shape(rect(-600, FLOOR - 200, 2400, 900), { fill: '#a86a3c'
 
 await film({
   ep: 4, title: 'ของขวัญวันเกิด',
-  start: 1.0, gaps: { v5: 1.5, v8: .3 },
+  gaps: { v5: 1.5, v6: .7, v8: .4, v11: .5 },
   shots: [
     [0, 'two'], ['v2', 'bossCU'], ['v3', 'bitCU'], ['v4', 'remote'], ['v4e+.05', 'press'], ['v4e+.35', 'open'],
     ['v5-.2', 'space', { w: 'space' }], ['v6', 'sorry', { w: 'space' }], ['v7', 'fact', { w: 'space' }],
-    ['v8+.45', 'roof', { w: 'wind' }], ['v9', 'gaze', { w: 'wind' }], ['v10', 'wave', { w: 'wind' }],
+    ['v8+.45', 'roof', { w: 'wind' }], ['v9', 'gaze', { w: 'wind' }], ['v10', 'wave', { w: 'wind' }], ['v11', 'gaze', { w: 'wind' }],
   ],
   wipes: ['v5-.2', 'v8+.45'],
   tags: [['v5', 'v6', 'DIM S-42', 'อวกาศชั้นนอก', '#1c2b5e']],
@@ -126,7 +126,7 @@ await film({
     ev('v2+.3', 'boing', { v: .6 }); ev('v3+.1', 'blip');
     ev('v4+.1', 'cloth'); ev('v4e+.17', 'click'); ev('v4e+.4', 'portalOpen'); ev('v4e+.45', 'portalHum', { d: 1.2 }); ev('v5-.75', 'whoosh'); ev('v5-.7', 'suck');
     ev('v5-.2', 'portalWhoosh'); ev('v5+.2', 'pop'); ev('v5+.25', 'squeak'); ev('v6+.3', 'swish', { v: .5 });
-    ev('v8+.45', 'swish', { v: .5 }); ev('v9+.9', 'chime'); ev('v10+.2', 'squeak', { v: .6 }); ev('v10+.5', 'squeak', { v: .5 });
+    ev('v8+.45', 'swish', { v: .5 }); ev('v9+.9', 'chime'); ev('v10+.2', 'squeak', { v: .6 }); ev('v10+.5', 'squeak', { v: .5 }); ev('v12', 'heartbeat', { v: .6 }); ev('v12e+.2', 'chime', { v: .6 });
   },
 });
 function heartShapeAt(x, y, r) { C.heartShape(x, y, r, '#ff4f6d', 5); }

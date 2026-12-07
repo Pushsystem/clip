@@ -37,7 +37,7 @@ function desk(x) { shape(rect(x - 160, FLOOR - 230, 320, 30), { fill: '#a86a3c',
 
 await film({
   ep: 2, title: 'จดหมายรัก',
-  start: 1.0, gaps: { v4: 1.6, v7: .9, v8: .35 },
+  gaps: { v4: 1.6, v7: 1.0, v8: .5, v10: .6 },
   shots: [
     [0, 'desk'], ['v2', 'bitCU'], ['v3', 'remote'], ['v3e+.05', 'press'], ['v3e+.35', 'open'],
     ['v4-.2', 'arrive', { w: 'rhyme' }], ['v5', 'ask', { w: 'rhyme' }], ['v6-.3', 'pages', { w: 'rhyme' }],

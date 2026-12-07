@@ -225,7 +225,7 @@ export function bit(P, t = 0) {
   shape(rr(-112, -206, 224, 182, 26), { fill: PAL.bot, lw: 7, shade: () => { fillOnly(rect(60, -220, 80, 210), PAL.botS, { boil: .3 }); for (let i = 0; i < 4; i++) stroke([[70, -70 - i * 14], [96, -70 - i * 14]], 3, { line: '#a99c74' }); } });
   for (const [kx, ky] of [[84, -170], [84, -134]]) shape(ell(kx, ky, 11, 11, 14), { fill: PAL.metalS, lw: 4 });
   const scr = rr(-94, -188, 158, 146, 22);
-  shape(scr, { fill: P.screenCol || PAL.screen, lw: 6, shade: () => { botFace(P, t); fillOnly(rr(-80, -180, 40, 14, 7), 'rgba(255,255,255,.22)', { boil: .2 }); } });
+  shape(scr, { fill: P.screenCol || PAL.screen, lw: 6, shade: () => { botFace(P, t); if (!P.screenText) fillOnly(rr(-80, -180, 40, 14, 7), 'rgba(255,255,255,.22)', { boil: .2 }); } });
   // antenna
   stroke(spline([[-30, -206], [-40, -250], [-20, -276], [-36, -304]], false), 6);
   dot(-36, -304, 10, '#ff4a3a');

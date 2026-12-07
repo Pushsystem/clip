@@ -65,15 +65,39 @@
  },
  {
   "id": "v9",
+  "who": "B",
+  "text": "ดอกไม้นั่นกัดเจ็บมากเลยนะ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v10",
+  "who": "M",
+  "text": "แต่บอสก็ยังยื่นให้ฉัน",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v11",
+  "who": "B",
+  "text": "เพราะคุณมิวคุ้มกว่าแผล",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v12",
   "who": "T",
   "text": "รู้หรือไม่ คู่รักที่หัวเราะด้วยกันบ่อย ๆ จะพอใจในความสัมพันธ์มากขึ้น",
   "voice": "th-TH-NiwatNeural",
   "rate": "+10%",
   "pitch": "+30Hz",
-  "fact": "หัวเราะด้วยกันบ่อย ๆ → พอใจในความรักมากขึ้น"
+  "fact": "หัวเราะด้วยกัน → พอใจในรักมากขึ้น"
  },
  {
-  "id": "v10",
+  "id": "v13",
   "who": "T",
   "text": "บอสครับ พัสดุมาส่ง รีโมตอันใหม่!",
   "voice": "th-TH-NiwatNeural",
@@ -81,7 +105,7 @@
   "pitch": "+30Hz"
  },
  {
-  "id": "v11",
+  "id": "v14",
   "who": "B",
   "text": "วางไว้ก่อน",
   "voice": "th-TH-NiwatNeural",

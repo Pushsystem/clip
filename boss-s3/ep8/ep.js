@@ -15,15 +15,15 @@ function smoke(x, y, t, t0) { for (let k = 0; k < 4; k++) { const u = clamp((t -
 
 await film({
   ep: 8, title: 'สารภาพรัก',
-  start: 1.0,
+  gaps: { v5: .8, v6: .6, v9: .5 },
   shots: [
     [0, 'plan'], ['v2', 'bitCU'], ['v3-.1', 'broke'], ['v4', 'shrug'], ['v5-.1', 'roof', { w: 'wind' }], ['v6', 'miwCU', { w: 'wind' }], ['v7', 'bossCU', { w: 'wind' }],
-    ['v8', 'laugh', { w: 'wind' }], ['v9', 'fact', { w: 'wind' }], ['v10+.35', 'parcel', { w: 'wind' }], ['v11', 'last', { w: 'wind' }],
+    ['v8', 'laugh', { w: 'wind' }], ['v9', 'hurt', { w: 'wind' }], ['v10', 'miwCU', { w: 'wind' }], ['v11', 'close', { w: 'wind' }], ['v12', 'fact', { w: 'wind' }], ['v13+.35', 'parcel', { w: 'wind' }], ['v14', 'last', { w: 'wind' }],
   ],
   factBg: t => roof(t),
-  endLen: 2.0, tail: 2.8,
+  endLen: 2.4, tail: 3.4,
   cues: [{ name: 'theme', t0: 0, t1: 'v3', hard: true, silence: .25 }, { name: 'sting', t0: 'v3+.1', t1: 'v3+.1' }, { name: 'under', t0: 'v4', t1: 'v5-.1' },
-    { name: 'love', t0: 'v5-.1', t1: 'v7' }, { name: 'love', t0: 'v8', t1: 'v9' }, { name: 'under', t0: 'v9', t1: 'v10+.35' }, { name: 'love', t0: 'v11', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
+    { name: 'love', t0: 'v5-.1', t1: 'v7' }, { name: 'love', t0: 'v8', t1: 'v12' }, { name: 'under', t0: 'v12', t1: 'v13+.35' }, { name: 'love', t0: 'v14', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
   draw: {
     plan(t, tq, o, c) {
       c.cam(lerp(500, 400, ss(seg(t, o.t0 + 1, o.t1))), 1060, lerp(1.05, 1.5, ss(seg(t, o.t0 + 1, o.t1))));
@@ -72,6 +72,19 @@ await film({
       parapet();
       C.flowerPot(540, FLOOR - 200, .7, t, { bite: hold * .3 * Math.abs(Math.sin(t * 6)), look: [-.4, -.3] });
     },
+    hurt(t, tq, o, c) {
+      c.cam(380, 1010, 2.2); roof(t);
+      const P = c.B(t, { x: 380, y: FLOOR + 60, glasses: 'up', heart: 1, blush: 1, look: [.4, .3], armR: { h: [90, -30], bend: 40 } }); c.boss(P);
+      const [hx, hy] = c.bossHand(P); push(); translate(hx, hy); rotate(.4); shape(rr(-30, -12, 60, 24, 8), { fill: '#ffe2c4', lw: 5 }); for (const dx of [-8, 8]) dot(dx, 0, 3, '#c9a27a'); pop();
+      parapet();
+    },
+    close(t, tq, o, c) {
+      const u = ss(seg(t, o.t0, o.t1));
+      c.cam(540, lerp(1020, 960, u), lerp(1.4, 1.75, u)); roof(t);
+      c.boss(c.B(t, { x: lerp(400, 430, u), y: FLOOR + 60, glasses: 'up', heart: 1, blush: 1, look: [.5, -.1], headTilt: .06 * u }));
+      c.miw(c.Mw(t, { x: lerp(660, 630, u), y: FLOOR + 60, face: -1, look: [-.5, -.1], blush: 1, hearts: 1, headTilt: -.1 * u }), t);
+      parapet();
+    },
     parcel(t, tq, o, c) {
       c.cam(560, 1080, 1.25); roof(t);
       c.boss(c.B(t, { x: 380, y: FLOOR + 60, glasses: 'up', heart: 1, blush: 1, look: [.5, 0] }));
@@ -93,6 +106,6 @@ await film({
   events(ev, c) {
     ev('v1+1.2', 'boing', { v: .6 }); ev('v1+1.25', 'heartbeat', { v: .6 }); ev('v3-.05', 'click'); ev('v3+.05', 'fizz'); ev('v3+.1', 'pop', { v: .6 });
     ev('v4', 'swish', { v: .4 }); ev('v5+.3', 'cloth', { v: .5 }); ev('v5e', 'heartbeat', { v: .7 }); ev('v7', 'boing', { v: .4 });
-    ev('v8+.6', 'chomp', { v: .4 }); ev('v8e-.3', 'chime'); ev('v10+.2', 'rocket', { v: .5 }); ev('v10+.9', 'thud', { v: .4 }); ev('v11+.1', 'heartbeat', { v: .6 });
+    ev('v8+.6', 'chomp', { v: .4 }); ev('v8e-.3', 'chime'); ev('v11e', 'heartbeat', { v: .7 }); ev('v13+.2', 'rocket', { v: .5 }); ev('v13+.9', 'thud', { v: .4 }); ev('v14+.1', 'heartbeat', { v: .6 });
   },
 });

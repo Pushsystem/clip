@@ -58,15 +58,39 @@
  },
  {
   "id": "v8",
-  "who": "T",
-  "text": "ไม่ต้องใช้รีโมตเลยครับ",
-  "voice": "th-TH-NiwatNeural",
-  "rate": "+10%",
-  "pitch": "+30Hz",
+  "who": "M",
+  "text": "แต่ดอกไม้ไฟเมื่อกี้ ก็สวยดีนะ",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
   "asr": "ไม่ต้องใช้ remote เลยครับ"
  },
  {
   "id": "v9",
+  "who": "B",
+  "text": "จริงเหรอ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v10",
+  "who": "M",
+  "text": "ยกเว้นตัวสะกด",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v11",
+  "who": "T",
+  "text": "ไม่ต้องใช้รีโมตเลยครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v12",
   "who": "B",
   "text": "เก็บไว้ทำอย่างอื่น",
   "voice": "th-TH-NiwatNeural",

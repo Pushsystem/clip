@@ -63,7 +63,7 @@ function trio(c, t, tq, w) {
 
 await film({
   ep: 3, title: 'เดทแรก',
-  start: 1.0, gaps: { v4: 1.5, v7: .7 },
+  gaps: { v4: 1.5, v5: .6, v6: .6, v7: .9, v8: .6 }, tail: 3.4,
   shots: [
     [0, 'plan'], ['v2', 'fact'], ['v3+.3', 'go'], ['v3e+.15', 'press'], ['v3e+.45', 'open'],
     ['v4-.2', 'lava', { w: 'lava' }], ['v5-.15', 'ice', { w: 'wind' }], ['v6-.15', 'sea', { w: 'water' }],

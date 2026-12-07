@@ -12,14 +12,14 @@ const alt = (c, t, o) => c.B(t, { alt: true, glasses: 'off', ...o });
 
 await film({
   ep: 5, title: 'คู่แข่งต่างมิติ',
-  start: 1.0,
+  gaps: { v4: .5, v7: .5, v11: .6, v15: .5 },
   shots: [
     [0, 'arrive'], ['v2', 'hello', { w: 'mirror' }], ['v3', 'cook', { w: 'mirror' }], ['v3+.85', 'sing', { w: 'mirror' }], ['v3+1.7', 'noglass', { w: 'mirror' }],
-    ['v4', 'bossCU'], ['v5', 'roses'], ['v6', 'fact'], ['v7+.6', 'flat'], ['v8', 'laugh'], ['v9', 'point'], ['v10', 'send'],
+    ['v4', 'bossCU'], ['v5', 'roses'], ['v6', 'fact'], ['v7+.6', 'flat'], ['v8', 'laugh'], ['v9', 'point'], ['v10', 'send'], ['v11', 'joke'],
   ],
   subCuts: ['v3+.85', 'v3+1.7'],
   cues: [{ name: 'under', t0: 0, t1: 'v1e' }, { name: 'bossa', t0: 'v2', t1: 'v5e', hard: true, silence: .3 }, { name: 'under', t0: 'v6', t1: 'v8' },
-    { name: 'love', t0: 'v8', t1: 'v9' }, { name: 'theme', t0: 'v9', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
+    { name: 'love', t0: 'v8', t1: 'v9' }, { name: 'theme', t0: 'v9', t1: 'v11' }, { name: 'under', t0: 'v11', t1: 'v15', hard: true, silence: .2 }, { name: 'love', t0: 'v15e', t1: 'end' }, { name: 'finale', t0: 'end', t1: 'end' }],
   draw: {
     arrive(t, tq, o, c) {
       const ob = o.t0 + .3;
@@ -84,6 +84,12 @@ await film({
       c.boss(c.B(t, { x: 330, glasses: 'on', look: [.5, -.2], armR: { h: [150, -60], bend: 10 }, brow: -.4, headTilt: .05 }));
       c.bit(c.Bt(t, { x: 660, y: 1100, mood: 'happy', look: [-.5, 0], s: 1.1 }), t);
     },
+    joke(t, tq, o, c) {
+      const won = tq > c.T('v15e'), sh = won ? Math.sin(t * 30) * 4 : 0;
+      c.cam(lerp(560, 540, seg(t, o.t0, o.t1)), 1040, lerp(1.25, 1.4, ss(seg(t, o.t0, o.t1)))); c.home(t);
+      c.boss(c.B(t, { x: 320, look: [.6, -.1], glasses: won ? 'up' : 'on', heart: won ? 1 : 0, blush: won ? 1 : 0, brow: tq > c.T('v13') && !won ? .3 : 0, armR: tq > c.T('v13') ? { h: [110, -60], bend: 30 } : undefined }));
+      c.miw(c.Mw(t, { x: 770, face: -1, look: [-.6, 0], bob: sh, blush: won ? 1 : 0, hearts: won ? 1 : 0, headTilt: won ? .08 : 0, ...(won ? {} : { armR: { h: [-50, 60], bend: 40 }, armL: { h: [50, 60], bend: -40 } }) }), t);
+    },
     send(t, tq, o, c) {
       const ob = o.t0 + .2;
       c.cam(560, 1080, 1.0); c.home(t);
@@ -100,6 +106,6 @@ await film({
     ev('v1+.2', 'portalOpen'); ev('v1+.3', 'portalHum', { d: 1.6 }); ev('v1+1.0', 'whoosh', { v: .6 }); ev('v2+.6', 'portalClose', { v: .6 }); ev('v2+.3', 'chime', { v: .6 });
     ev('v3+.1', 'sizzle', { v: .6 }); ev('v3+.85', 'swish', { v: .4 }); ev('v3+1.7', 'chime', { v: .5 }); ev('v4+.5', 'boing', { v: .5 });
     ev('v5+.3', 'swish', { v: .5 }); ev('v7e', 'kazoo', { v: .7 }); ev('v8+.6', 'heartbeat', { v: .6 });
-    ev('v10+.1', 'click'); ev('v10+.2', 'portalOpen'); ev('v10+.55', 'suck'); ev('v10+.9', 'portalClose', { v: .7 }); ev('v10+.95', 'thud', { v: .4 });
+    ev('v10+.1', 'click'); ev('v10+.2', 'portalOpen'); ev('v10+.55', 'suck'); ev('v10+.9', 'portalClose', { v: .7 }); ev('v10+.95', 'thud', { v: .4 }); ev('v12e', 'tic', { v: .6 }); ev('v14e', 'tic', { v: .6 }); ev('v15e+.05', 'boing', { v: .6 }); ev('v15e+.2', 'chime'); ev('v15e+.3', 'heartbeat', { v: .6 });
   },
 });
