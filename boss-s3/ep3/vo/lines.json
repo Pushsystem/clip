@@ -1,0 +1,83 @@
+[
+ {
+  "id": "v1",
+  "who": "B",
+  "text": "คืนนี้เดทแรก บอสจองร้านที่ดีที่สุดในทุกมิติ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v2",
+  "who": "T",
+  "text": "รู้หรือไม่ ความประทับใจแรก เกิดขึ้นในเวลาแค่เสี้ยววินาที",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "ความประทับใจแรก เกิดในเสี้ยววินาที"
+ },
+ {
+  "id": "v3",
+  "who": "B",
+  "text": "งั้นต้องอลังการตั้งแต่วินาทีแรก!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v4",
+  "who": "T",
+  "text": "ร้านลาวา ร้อนไปครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v5",
+  "who": "T",
+  "text": "ร้านน้ำแข็ง หนาวไปครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v6",
+  "who": "T",
+  "text": "ร้านใต้น้ำ เปียกหมดเลยครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v7",
+  "who": "M",
+  "text": "เอ่อ... ร้านก๋วยเตี๋ยวตรงนั้นดีไหมคะ",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v8",
+  "who": "B",
+  "text": "ร้านนี้ บอสก็กำลังจะเลือกพอดี",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v9",
+  "who": "M",
+  "text": "อร่อยจัง เดทแรกที่ดีที่สุดเลยค่ะ",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v10",
+  "who": "T",
+  "text": "ประหยัดไปห้าล้านมิติครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ }
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "id": "v1",
+  "who": "T",
+  "text": "บอสครับ พัสดุมาส่งครับ รีโมตประตูมิติ!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v2",
+  "who": "B",
+  "text": "วางไว้ก่อน... บิต ดูนั่นสิ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v3",
+  "who": "T",
+  "text": "อ๋อ เพื่อนบ้านใหม่ห้องตรงข้าม ชื่อคุณมิวครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v4",
+  "who": "B",
+  "text": "บอสจะให้ดอกไม้ที่สวยที่สุดในจักรวาล",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v5",
+  "who": "T",
+  "text": "ร้านดอกไม้ปากซอยก็มีนะครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v6",
+  "who": "B",
+  "text": "ปากซอยมันธรรมดาไป",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v7",
+  "who": "T",
+  "text": "บอสครับ ดอกไม้มันมีฟัน!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v8",
+  "who": "B",
+  "text": "ยิ่งดุ ยิ่งพิเศษ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v9",
+  "who": "T",
+  "text": "รู้หรือไม่ ตอนตกหลุมรัก ร่างกายหลั่งอะดรีนาลีน หัวใจเลยเต้นแรง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "ตกหลุมรัก → อะดรีนาลีน → หัวใจเต้นแรง"
+ },
+ {
+  "id": "v10",
+  "who": "B",
+  "text": "หัวใจบอสเต้นแรง เพราะโดนดอกไม้กัด",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v11",
+  "who": "M",
+  "text": "ว้าย ดอกไม้น่ารักจัง ขอบคุณค่ะ!",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v12",
+  "who": "T",
+  "text": "ดอกไม้ได้ใจ บอสได้แผล",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v13",
+  "who": "B",
+  "text": "คุ้ม!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ }
+]

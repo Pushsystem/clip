@@ -1,0 +1,91 @@
+[
+ {
+  "id": "v1",
+  "who": "B",
+  "text": "คืนนี้ บอสจะสารภาพรักบนดวงจันทร์",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v2",
+  "who": "T",
+  "text": "แผนใหญ่อีกแล้วครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v3",
+  "who": "T",
+  "text": "รีโมตพังครับ!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v4",
+  "who": "B",
+  "text": "งั้นที่ดาดฟ้านี่แหละ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v5",
+  "who": "B",
+  "text": "คุณมิว... บอสชอบคุณมิวนะ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v6",
+  "who": "M",
+  "text": "รู้นานแล้ว",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v7",
+  "who": "B",
+  "text": "ตั้งแต่เมื่อไหร่",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v8",
+  "who": "M",
+  "text": "ตั้งแต่ดอกไม้กัดบอสวันแรก",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v9",
+  "who": "T",
+  "text": "รู้หรือไม่ คู่รักที่หัวเราะด้วยกันบ่อย ๆ จะพอใจในความสัมพันธ์มากขึ้น",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "หัวเราะด้วยกันบ่อย ๆ → พอใจในความรักมากขึ้น"
+ },
+ {
+  "id": "v10",
+  "who": "T",
+  "text": "บอสครับ พัสดุมาส่ง รีโมตอันใหม่!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v11",
+  "who": "B",
+  "text": "วางไว้ก่อน",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ }
+]

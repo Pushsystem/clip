@@ -1,0 +1,76 @@
+[
+ {
+  "id": "v1",
+  "who": "B",
+  "text": "บิต บอสจะขอโทษคุณมิว ด้วยดอกไม้ไฟจากอีกมิติ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v2",
+  "who": "T",
+  "text": "สะกดผิดครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v3",
+  "who": "T",
+  "text": "ลูกโป่งลอยไปแล้วครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v4",
+  "who": "T",
+  "text": "เมฆกินไปแล้วครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v5",
+  "who": "T",
+  "text": "รู้หรือไม่ คำขอโทษที่ได้ผลที่สุด คือการยอมรับตรง ๆ ว่าเราผิด",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "ขอโทษที่ได้ผลที่สุด = ยอมรับว่าเราผิด"
+ },
+ {
+  "id": "v6",
+  "who": "B",
+  "text": "คุณมิว บอสผิดเอง ขอโทษนะ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v7",
+  "who": "M",
+  "text": "แค่นี้แหละ ที่อยากได้ยิน",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v8",
+  "who": "T",
+  "text": "ไม่ต้องใช้รีโมตเลยครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "asr": "ไม่ต้องใช้ remote เลยครับ"
+ },
+ {
+  "id": "v9",
+  "who": "B",
+  "text": "เก็บไว้ทำอย่างอื่น",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ }
+]

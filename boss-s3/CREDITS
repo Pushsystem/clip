@@ -1,0 +1,10 @@
+บอสหมู ซีซั่น 3 · รักข้ามมิติ (Sci-Fi Sitcom Toon) ตอนที่ 1–8 — credits and licences
+
+Stories and scripts: original romantic comedy written for this season (fiction): 1 รักแรกพบ, 2 จดหมายรัก, 3 เดทแรก, 4 ของขวัญวันเกิด, 5 คู่แข่งต่างมิติ, 6 ลืมนัด, 7 ขอโทษ, 8 สารภาพรัก.
+Characters: บอสหมู is redrawn in code after the mascot design supplied by the user (the user is responsible for the rights to that design). บิต (the TV robot), มิว (the tabby next door), the mirror Boss, the quill-bird, the biting flower and every world, prop and sign are original designs drawn in code (common/chars.js, ep*/ep.js). No generated images, no stock footage.
+Picture: Canvas2D. The boiling-outline toon renderer (common/toon.js) and the render tools come from the Lemo-Opuscar library (see its LICENSE); scenes, cast and the film engine (common/core.js) were written for this season.
+Voices: Microsoft Edge neural text-to-speech through edge-tts (online service): th-TH-NiwatNeural (บอส, บิต, บอสอีกมิติ) and en-US-EmmaMultilingualNeural reading Thai (มิว). Check Microsoft's terms before commercial use.
+Speech check: faster-whisper (MIT), Whisper "medium" model (MIT).
+Music: original theremin sitcom score, synthesised in common/score.py (no samples). Sound effects and ambience: synthesised in common/mix.py.
+Fonts (SIL Open Font License 1.1; licence texts in common/fonts/): Mitr (Cadson Demak), Chakra Petch (Cadson Demak), Kanit (Cadson Demak), VT323 (Peter Hull).
+Facts: the "รู้หรือไม่?" cards are checked in FACTS.md.

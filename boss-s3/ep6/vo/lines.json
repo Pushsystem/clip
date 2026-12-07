@@ -1,0 +1,84 @@
+[
+ {
+  "id": "v1",
+  "who": "M",
+  "text": "บอส เมื่อวานนัดดูหนังกัน ทำไมไม่มา",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v2",
+  "who": "T",
+  "text": "บอสเล่นรีโมตจนลืมเวลาครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v3",
+  "who": "B",
+  "text": "ไม่ต้องห่วง บอสย้อนเวลาได้",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v4",
+  "who": "T",
+  "text": "รอบแรก บอสใส่ชุดนอนไป",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v5",
+  "who": "T",
+  "text": "รอบสอง ไปเร็วไปหนึ่งปี",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "asr": "รอบ 2 ไปเร็วไป 1 ปี"
+ },
+ {
+  "id": "v6",
+  "who": "T",
+  "text": "รอบสาม บอสไปพร้อมกันสามคน!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v7",
+  "who": "T",
+  "text": "รู้หรือไม่ คู่ที่ไปกันรอด มีเรื่องดี ๆ ราวห้าครั้ง ต่อเรื่องไม่ดีหนึ่งครั้ง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "คู่ที่ไปกันรอด: ดี 5 ต่อ ไม่ดี 1"
+ },
+ {
+  "id": "v8",
+  "who": "B",
+  "text": "งั้นบอสจะทำเรื่องดี ๆ ห้าเรื่องเลย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v9",
+  "who": "M",
+  "text": "ไม่ต้องย้อนเวลาหรอก แค่มาตรงเวลาก็พอ",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v10",
+  "who": "T",
+  "text": "บอสครับ หน้าต่างปิดแล้ว",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ }
+]

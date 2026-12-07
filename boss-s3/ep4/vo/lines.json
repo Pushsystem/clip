@@ -1,0 +1,83 @@
+[
+ {
+  "id": "v1",
+  "who": "T",
+  "text": "พรุ่งนี้วันเกิดคุณมิวครับบอส",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v2",
+  "who": "B",
+  "text": "บอสจะให้ดาวทั้งดวง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v3",
+  "who": "T",
+  "text": "ดาวมันใหญ่กว่าห้องนะครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v4",
+  "who": "B",
+  "text": "งั้นเอาดวงเล็ก ๆ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v5",
+  "who": "T",
+  "text": "บอสครับ ดาวดวงนี้มีคนอยู่!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v6",
+  "who": "B",
+  "text": "ขอโทษครับ เชิญอยู่ต่อ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v7",
+  "who": "T",
+  "text": "รู้หรือไม่ ของขวัญที่เป็นประสบการณ์ ทำให้รู้สึกใกล้ชิดกันมากกว่าสิ่งของ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "ของขวัญเป็นประสบการณ์ ใกล้ชิดกว่าสิ่งของ"
+ },
+ {
+  "id": "v8",
+  "who": "B",
+  "text": "งั้นบอสพาไปดูดาวแทน",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v9",
+  "who": "M",
+  "text": "สวยจัง... วันเกิดปีนี้ดีที่สุดเลย",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v10",
+  "who": "T",
+  "text": "ดาวดวงนั้น ยังโบกมือให้อยู่เลยครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ }
+]

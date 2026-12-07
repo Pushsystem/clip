@@ -1,0 +1,92 @@
+[
+ {
+  "id": "v1",
+  "who": "B",
+  "text": "บิต บอสจะเขียนจดหมายรักถึงคุณมิว",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v2",
+  "who": "T",
+  "text": "เขียนจากใจเลยครับบอส สั้น ๆ ก็ได้",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v3",
+  "who": "B",
+  "text": "ต้องเป็นกลอน! ไปโลกแห่งกวีกัน",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v4",
+  "who": "T",
+  "text": "ที่นี่ทุกตัวพูดเป็นกลอนครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v5",
+  "who": "B",
+  "text": "เจ้าขนนก ช่วยแต่งกลอนรักให้หน่อย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v6",
+  "who": "T",
+  "text": "บอสครับ กลอนยาวสามร้อยหน้า!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "asr": "บอสครับก่อนยาว 300 หน้า"
+ },
+ {
+  "id": "v7",
+  "who": "B",
+  "text": "ไม่ทันแล้ว คุณมิวมาโน่น!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v8",
+  "who": "T",
+  "text": "รู้หรือไม่ งานวิจัยพบว่า คนรับจดหมายขอบคุณ ดีใจมากกว่าที่คนเขียนคาดไว้",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "คนรับจดหมาย ดีใจมากกว่าที่คนเขียนคาด"
+ },
+ {
+  "id": "v9",
+  "who": "M",
+  "text": "ชอบนะ... ลายมือน่ารักดีค่ะ",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v10",
+  "who": "B",
+  "text": "บอสตั้งใจเขียนสั้น",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v11",
+  "who": "T",
+  "text": "บอสเขียนไม่ทันต่างหากครับ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ }
+]

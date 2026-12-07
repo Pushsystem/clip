@@ -1,0 +1,83 @@
+[
+ {
+  "id": "v1",
+  "who": "T",
+  "text": "บอสครับ มีคนออกมาจากประตูมิติ!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v2",
+  "who": "B2",
+  "text": "สวัสดีครับ ผมบอสจากมิติที่ดีกว่า",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+6%",
+  "pitch": "+12Hz"
+ },
+ {
+  "id": "v3",
+  "who": "T",
+  "text": "เขาทำอาหารเป็น ร้องเพลงเพราะ แถมไม่ใส่แว่นดำ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ },
+ {
+  "id": "v4",
+  "who": "B",
+  "text": "แว่นตาดำ คือเสน่ห์ของบอส",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v5",
+  "who": "B2",
+  "text": "คุณมิวครับ กุหลาบช่อนี้ให้คุณ",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+6%",
+  "pitch": "+12Hz"
+ },
+ {
+  "id": "v6",
+  "who": "T",
+  "text": "รู้หรือไม่ คนเรามักชอบคนที่มีอะไรคล้ายกับตัวเอง",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz",
+  "fact": "คนเรามักชอบคนที่คล้ายตัวเอง"
+ },
+ {
+  "id": "v7",
+  "who": "M",
+  "text": "มุกตลกของบอสตัวจริง ห่วยมาก",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v8",
+  "who": "M",
+  "text": "แต่ฉันขำทุกครั้งเลย",
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz"
+ },
+ {
+  "id": "v9",
+  "who": "B",
+  "text": "บิต ส่งเขากลับมิติเดิมเลย",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "-6%",
+  "pitch": "-6Hz"
+ },
+ {
+  "id": "v10",
+  "who": "T",
+  "text": "ด้วยความยินดีครับ!",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+10%",
+  "pitch": "+30Hz"
+ }
+]
