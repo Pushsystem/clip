@@ -8,7 +8,7 @@ from scipy.ndimage import maximum_filter1d, uniform_filter1d
 from scipy.signal import fftconvolve
 D = os.path.abspath(sys.argv[1]); E = json.load(open(os.path.join(D, 'out', 'events.json'))); DUR = E['dur']; N = int(DUR * SR)
 rng = np.random.default_rng(5)
-def nz(d): return rng.standard_normal(int(d * SR))
+def nz(d): return rng.standard_normal(len(t_(d)))
 def brown_(d):
     w = np.cumsum(nz(d)); w -= np.linspace(w[0], w[-1], len(w)); return norm(hp(w, 20))
 sfxb, vob, amb = np.zeros((N, 2)), np.zeros((N, 2)), np.zeros((N, 2))
