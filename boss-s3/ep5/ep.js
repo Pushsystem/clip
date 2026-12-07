@@ -15,7 +15,7 @@ await film({
   start: 1.0,
   shots: [
     [0, 'arrive'], ['v2', 'hello', { w: 'mirror' }], ['v3', 'cook', { w: 'mirror' }], ['v3+.85', 'sing', { w: 'mirror' }], ['v3+1.7', 'noglass', { w: 'mirror' }],
-    ['v4', 'bossCU'], ['v5', 'roses'], ['v6', 'fact'], ['v7+.35', 'flat'], ['v8', 'laugh'], ['v9', 'point'], ['v10', 'send'],
+    ['v4', 'bossCU'], ['v5', 'roses'], ['v6', 'fact'], ['v7+.6', 'flat'], ['v8', 'laugh'], ['v9', 'point'], ['v10', 'send'],
   ],
   subCuts: ['v3+.85', 'v3+1.7'],
   cues: [{ name: 'under', t0: 0, t1: 'v1e' }, { name: 'bossa', t0: 'v2', t1: 'v5e', hard: true, silence: .3 }, { name: 'under', t0: 'v6', t1: 'v8' },

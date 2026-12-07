@@ -88,7 +88,7 @@ def chime(): x = np.zeros(int(.9 * SR)); [add_mono(x, np.sin(2 * np.pi * f * t_(
 def add_mono(buf, x, at): s = int(at * SR); e = min(len(buf), s + len(x)); buf[s:e] += x[:e - s]
 def firework():
     d = 1.4; tt = t_(d); wh = np.sin(2 * np.pi * np.cumsum(np.linspace(1800, 600, int(.5 * SR))) / SR) * np.linspace(.2, 1, int(.5 * SR)) * .3
-    x = np.zeros(len(tt)); x[:len(wh)] += wh; s = int(.5 * SR); b = (thump(1, 60)[:int(.6 * SR)] + bp(nz(.6), 500, 6000) * env_exp(.6, .12) * .8); x[s:s + len(b)] += b[:len(x) - s]
+    x = np.zeros(len(tt)); x[:len(wh)] += wh; s = int(.5 * SR); n6 = int(.6 * SR); th = thump(1, 60)[:n6]; th = np.pad(th, (0, n6 - len(th))); b = th + (bp(nz(.6), 500, 6000) * env_exp(.6, .12))[:n6] * .8; x[s:s + len(b)] += b[:len(x) - s]
     cr = hp(nz(d - .6), 4000) * (rng.random(int((d - .6) * SR)) > .995) * 3 * np.exp(-t_(d - .6) / .4); x[s + int(.1 * SR):s + int(.1 * SR) + len(cr)] += cr[:len(x) - s - int(.1 * SR)]
     return norm(x)
 def splash(): d = .6; return norm(bp(nz(d), 400, 5000) * env_exp(d, .15) + lp(nz(d), 600) * env_exp(d, .05))
